@@ -1,11 +1,12 @@
-import docx
+import argparse
 import hashlib
 import json
 import os
 import re
+import sys
 import unicodedata
+import docx
 import pdfplumber
-import subprocess
 
 from docx.document import Document
 from docx.oxml.table import CT_Tbl
@@ -18,23 +19,58 @@ try:
 except ImportError:
     AutoTokenizer = None
 
+try:
+    from google import genai
+    from pydantic import BaseModel, Field
+except ImportError:
+    genai = None
+    BaseModel = None
+    Field = None
+
 # ============================================================
 # CONFIG
 # ============================================================
 DATA_DIR = "data_raw"
-OUTPUT_JSON = "uit_dataset.json"
+OUTPUT_JSON = "v2_llm_uit_dataset.json"
 TOKENIZER_MODEL = "bkai-foundation-models/vietnamese-bi-encoder"
 MAX_CHILD_TOKENS = 350
 CHILD_TOKEN_OVERLAP = 50
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 
 SUPPORTED_EXTENSIONS = {".docx", ".pdf"}
 
-CHAPTER_PATTERN = re.compile(r"^\s*(?:CHƯƠNG|Chương)\s+([IVXLCDM]+|\d+)\b(?:[\s.:\-–—]+(.*))?$", re.I)
-ARTICLE_PATTERN = re.compile(r"^\s*Điều\s+(\d+[A-Za-z]?)\s*[\.:\-–—]?\s*(.*)$", re.I)
-CLAUSE_PATTERN = re.compile(r"^\s*(\d{1,3})\.\s+(\S.*)$", re.S)
-POINT_PATTERN = re.compile(r"^\s*([a-zđ])\s*[\)\.]\s+(\S.*)$", re.I | re.S)
+CHAPTER_PATTERN = re.compile(
+    r"^\s*(?:CHƯƠNG|Chương)\s+([IVXLCDM]+|\d+)\b(?:[\s.:\-–—]+(.*))?$"
+)
+ARTICLE_PATTERN = re.compile(
+    r"^\s*Điều\s+(\d+[A-Za-z]?)\s*[\.:\-–—]?\s*(.*)$",
+    re.I,
+)
+# Khoản thường là số nhỏ/vừa đầu dòng kèm dấu chấm, tránh bắt nhầm năm 1900-2099 đứng riêng lẻ
+CLAUSE_PATTERN = re.compile(r"^\s*(\d{1,2})\.\s+(\S.*)$", re.S)
+# Điểm trong văn bản thường dùng chữ thường a), b), ... đ)
+POINT_PATTERN = re.compile(r"^\s*([a-zđ])\s*[\)\.]\s+(\S.*)$", re.S)
 
 _TOKENIZER = None
+
+
+# ============================================================
+# OPTIONAL STRUCTURED METADATA SCHEMA (LLM)
+# ============================================================
+if BaseModel is not None and Field is not None:
+    class DocumentMetadataLLM(BaseModel):
+        document_type: str | None = Field(default=None, description="Loại văn bản: QUY ĐỊNH, QUY CHẾ, QUY TRÌNH, HƯỚNG DẪN, QUYẾT ĐỊNH, THÔNG BÁO...")
+        document_title: str | None = Field(default=None, description="Tên đầy đủ của văn bản quy định/quy chế")
+        doc_number: str | None = Field(default=None, description="Số hiệu văn bản, ví dụ 123/QĐ-ĐHCNTT")
+        issued_date: str | None = Field(default=None, description="Ngày ban hành định dạng YYYY-MM-DD nếu xác định được")
+        effective_date: str | None = Field(default=None, description="Ngày bắt đầu có hiệu lực định dạng YYYY-MM-DD nếu xác định được")
+        effective_note: str | None = Field(default=None, description="Ghi chú hiệu lực ngắn gọn (ví dụ: kể từ ngày ký, áp dụng từ năm học 2025-2026)")
+        target_audience: str | None = Field(default=None, description="Đối tượng áp dụng chung của văn bản, ví dụ: Sinh viên đại học chính quy, Giảng viên, Cán bộ...")
+
+    class ArticleMetadataLLM(BaseModel):
+        target_audience: str | None = Field(default=None, description="Đối tượng áp dụng riêng của Điều này nếu có khác biệt hoặc cụ thể hơn")
+        effective_note: str | None = Field(default=None, description="Ghi chú hiệu lực/phạm vi áp dụng riêng của Điều này nếu có")
+
 
 # ============================================================
 # PHẦN 1: UTILITIES CHUNG
@@ -54,6 +90,7 @@ def iter_block_items(parent):
         elif isinstance(child, CT_Tbl):
             yield Table(child, parent)
 
+
 def normalize_unicode(text):
     if text is None:
         return ""
@@ -63,28 +100,28 @@ def normalize_unicode(text):
     text = text.replace("\ufeff", "")
     return text
 
+
 def normalize_whitespace(text):
-    """nhiều space/tab → 1 space
-        strip đầu cuối từng dòng
-        3+ dòng trắng → tối đa 1 dòng trắng"""
     text = normalize_unicode(text)
     text = re.sub(r"[ \t]+", " ", text)
     text = "\n".join(line.strip() for line in text.splitlines())
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
+
 def stable_id(*parts):
     raw = "|".join(str(p or "") for p in parts)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
+
 def slugify_identifier(value):
-    """Chuẩn hóa số hiệu văn bản hoặc filename thành ID an toàn. Ex: 123/QĐ-ĐHCNTT =>  123_QĐ-ĐHCNTT"""
     value = normalize_unicode(value or "")
     value = value.upper().strip()
     value = re.sub(r"\s+", "", value)
     value = re.sub(r"[^0-9A-ZÀ-ỸĐ._\-/]", "", value)
     value = value.replace("/", "_").replace("\\", "_")
     return value or "DOC"
+
 
 def roman_to_int(value):
     value = str(value or "").upper().strip()
@@ -102,6 +139,7 @@ def roman_to_int(value):
             previous = current
     return total if total > 0 else None
 
+
 def classify_line(text):
     text = normalize_whitespace(text)
     if not text:
@@ -112,6 +150,7 @@ def classify_line(text):
         return "article"
     return "text"
 
+
 def parse_chapter_heading(text):
     match = CHAPTER_PATTERN.match(normalize_whitespace(text))
     if not match:
@@ -120,11 +159,13 @@ def parse_chapter_heading(text):
     title = normalize_whitespace(match.group(2) or "")
     return roman_to_int(number_raw), title
 
+
 def parse_article_heading(text):
     match = ARTICLE_PATTERN.match(normalize_whitespace(text))
     if not match:
         return None, normalize_whitespace(text)
     return match.group(1), normalize_whitespace(match.group(2) or "")
+
 
 def get_tokenizer():
     global _TOKENIZER
@@ -139,11 +180,6 @@ def get_tokenizer():
         _TOKENIZER = None
     return _TOKENIZER
 
-def count_tokens(text):
-    tokenizer = get_tokenizer()
-    if tokenizer is None:
-        return len(text.split())
-    return len(tokenizer.encode(text, add_special_tokens=False))
 
 def split_text_by_tokens(text, max_tokens=MAX_CHILD_TOKENS, overlap=CHILD_TOKEN_OVERLAP):
     text = normalize_whitespace(text)
@@ -175,6 +211,7 @@ def split_text_by_tokens(text, max_tokens=MAX_CHILD_TOKENS, overlap=CHILD_TOKEN_
             break
     return chunks
 
+
 # ============================================================
 # PHẦN 2: TABLE HANDLING
 # ============================================================
@@ -183,15 +220,13 @@ def normalize_table(table_data):
         return []
     normalized = []
     for row in table_data:
-        clean_row = []
-        for cell in row or []:
-            value = normalize_whitespace(cell or "")
-            clean_row.append(value)
+        clean_row = [normalize_whitespace(cell or "") for cell in (row or [])]
         while clean_row and not clean_row[-1]:
             clean_row.pop()
         if any(clean_row):
             normalized.append(clean_row)
     return normalized
+
 
 def table_to_markdown(table_data):
     table_data = normalize_table(table_data)
@@ -207,6 +242,7 @@ def table_to_markdown(table_data):
     for row in escaped[1:]:
         lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines)
+
 
 def table_to_search_text(table_data):
     table_data = normalize_table(table_data)
@@ -236,45 +272,85 @@ def table_to_search_text(table_data):
 
     return " ".join(sentences)
 
+
 def is_administrative_table(table_data):
     text = " ".join(" ".join(row) for row in normalize_table(table_data)).upper()
     noise_keywords = ["ĐẠI HỌC QUỐC GIA", "CỘNG HÒA XÃ HỘI", "ĐỘC LẬP", "TỰ DO", "HẠNH PHÚC"]
     return sum(keyword in text for keyword in noise_keywords) >= 2
 
+
 # ============================================================
 # PHẦN 3: EXTRACT DOCX / PDF THÀNH BLOCK CHUNG
-# Block chuẩn: {type, content/table, page}
 # ============================================================
-import os
-import win32com.client
-
-
 def convert_doc_to_docx(folder_path):
-    word = win32com.client.Dispatch("Word.Application")
-    word.Visible = False
+    """Chỉ chạy trên Windows khi có cài Microsoft Word."""
+    if sys.platform != "win32":
+        print("ℹ️ Bỏ qua bước .doc -> .docx tự động vì không chạy trên Windows.")
+        return
 
     try:
-        for filename in os.listdir(folder_path):
-            if not filename.lower().endswith(".doc") or filename.lower().endswith(".docx"):
-                continue
+        import win32com.client
+    except ImportError:
+        print("ℹ️ Không có pywin32, bỏ qua bước chuyển đổi .doc sang .docx.")
+        return
 
+    doc_files = [
+        name for name in os.listdir(folder_path)
+        if name.lower().endswith(".doc") and not name.lower().endswith(".docx") and not name.startswith("~$")
+    ]
+    if not doc_files:
+        return
+
+    word = win32com.client.Dispatch("Word.Application")
+    word.Visible = False
+    try:
+        for filename in doc_files:
             doc_path = os.path.abspath(os.path.join(folder_path, filename))
             docx_path = os.path.splitext(doc_path)[0] + ".docx"
-
             if os.path.exists(docx_path):
-                print(f"⏭️ Đã tồn tại: {docx_path}")
+                print(f"⏭️ Đã tồn tại: {os.path.basename(docx_path)}")
                 continue
-
-            print(f"🔄 {filename}")
-
+            print(f"🔄 Đang chuyển {filename} -> {os.path.basename(docx_path)}")
             document = word.Documents.Open(doc_path)
             document.SaveAs2(docx_path, FileFormat=16)
             document.Close()
-
-            print(f"✅ {filename} → {os.path.basename(docx_path)}")
-
     finally:
         word.Quit()
+
+
+def uppercase_ratio(text):
+    letters = [char for char in text if char.isalpha()]
+    if not letters:
+        return 0.0
+    return sum(char.isupper() for char in letters) / len(letters)
+
+
+def merge_split_headings(blocks):
+    """Ghép trường hợp PDF/DOCX tách 'Chương I' và tên chương ở dòng kế tiếp."""
+    merged = []
+    index = 0
+    while index < len(blocks):
+        current = blocks[index]
+        if current.get("type") == "chapter" and index + 1 < len(blocks):
+            next_block = blocks[index + 1]
+            _, chapter_title = parse_chapter_heading(current.get("content", ""))
+            next_text = next_block.get("content", "") if next_block.get("type") == "text" else ""
+            if (
+                not chapter_title
+                and next_text
+                and len(next_text) <= 180
+                and uppercase_ratio(next_text) >= 0.6
+                and not CLAUSE_PATTERN.match(next_text)
+            ):
+                current = dict(current)
+                current["content"] = f"{current['content']}. {next_text}"
+                merged.append(current)
+                index += 2
+                continue
+        merged.append(current)
+        index += 1
+    return merged
+
 
 def extract_docx(file_path):
     try:
@@ -323,8 +399,7 @@ def extract_docx(file_path):
             blocks.append({"type": "text", "content": text, "page": None})
 
         elif isinstance(block, Table):
-            table_data = [[normalize_whitespace(cell.text) for cell in row.cells] for row in block.rows]
-            table_data = normalize_table(table_data)
+            table_data = normalize_table([[cell.text for cell in row.cells] for row in block.rows])
             if table_data and not is_administrative_table(table_data):
                 blocks.append({"type": "table", "table": table_data, "page": None})
 
@@ -344,20 +419,14 @@ def extract_pdf_page_items(page, page_number):
     except Exception:
         found_tables = []
 
-    table_bboxes = [table.bbox for table in found_tables]
     valid_tables = []
-
     for table in found_tables:
         try:
             table_data = normalize_table(table.extract())
         except Exception:
             table_data = []
-
         if table_data and not is_administrative_table(table_data):
-            valid_tables.append({
-                "bbox": table.bbox,
-                "data": table_data
-            })
+            valid_tables.append({"bbox": table.bbox, "data": table_data})
 
     table_bboxes = [item["bbox"] for item in valid_tables]
 
@@ -366,41 +435,32 @@ def extract_pdf_page_items(page, page_number):
     except Exception:
         words = []
 
-    filtered_words = []
-    for word in words:
-        center_x = (float(word["x0"]) + float(word["x1"])) / 2
-        center_y = (float(word["top"]) + float(word["bottom"])) / 2
-        if any(point_inside_bbox(center_x, center_y, bbox) for bbox in table_bboxes):
-            continue
-        filtered_words.append(word)
+    filtered_words = [
+        word for word in words
+        if not any(
+            point_inside_bbox((float(word["x0"]) + float(word["x1"])) / 2, (float(word["top"]) + float(word["bottom"])) / 2, bbox)
+            for bbox in table_bboxes
+        )
+    ]
 
     line_groups = []
     for word in sorted(filtered_words, key=lambda item: (float(item["top"]), float(item["x0"]))):
         top = float(word["top"])
-        target = None
-        for group in line_groups:
-            if abs(group["top"] - top) <= 3:
-                target = group
-                break
+        target = next((g for g in line_groups if abs(g["top"] - top) <= 3), None)
         if target is None:
             target = {"top": top, "words": []}
             line_groups.append(target)
         target["words"].append(word)
 
     for group in line_groups:
-        line = " ".join(word["text"] for word in sorted(group["words"], key=lambda item: float(item["x0"])))
-        line = normalize_whitespace(line)
+        line = normalize_whitespace(" ".join(w["text"] for w in sorted(group["words"], key=lambda item: float(item["x0"]))))
         if line:
             page_items.append({"sort_y": group["top"], "block": {"type": classify_line(line), "content": line, "page": page_number}})
 
     for item in valid_tables:
         page_items.append({
             "sort_y": float(item["bbox"][1]),
-            "block": {
-                "type": "table",
-                "table": item["data"],
-                "page": page_number
-            }
+            "block": {"type": "table", "table": item["data"], "page": page_number},
         })
 
     if not page_items:
@@ -426,39 +486,12 @@ def extract_pdf(file_path):
     return merge_split_headings(blocks)
 
 
-def uppercase_ratio(text):
-    letters = [char for char in text if char.isalpha()]
-    if not letters:
-        return 0.0
-    return sum(char.isupper() for char in letters) / len(letters)
-
-
-def merge_split_headings(blocks):
-    """Ghép trường hợp PDF/DOCX tách 'Chương I' và tên chương ở dòng kế tiếp."""
-    merged = []
-    index = 0
-    while index < len(blocks):
-        current = blocks[index]
-        if current.get("type") == "chapter" and index + 1 < len(blocks):
-            next_block = blocks[index + 1]
-            _, chapter_title = parse_chapter_heading(current.get("content", ""))
-            next_text = next_block.get("content", "") if next_block.get("type") == "text" else ""
-            if not chapter_title and next_text and len(next_text) <= 180 and uppercase_ratio(next_text) >= 0.6 and not CLAUSE_PATTERN.match(next_text):
-                current = dict(current)
-                current["content"] = f"{current['content']} - {next_text}"
-                merged.append(current)
-                index += 2
-                continue
-        merged.append(current)
-        index += 1
-    return merged
-
 # ============================================================
-# PHẦN 4: METADATA — LUÔN EXTRACT TRƯỚC CLEAN
+# PHẦN 4: METADATA (RULE + OPTIONAL LLM STRUCTURED OUTPUT)
 # ============================================================
-def build_raw_text_for_metadata(blocks, max_blocks=100):
+def blocks_to_text(blocks):
     lines = []
-    for block in blocks[:max_blocks]:
+    for block in blocks:
         if block.get("type") in {"text", "chapter", "article"}:
             content = normalize_whitespace(block.get("content", ""))
             if content:
@@ -470,7 +503,16 @@ def build_raw_text_for_metadata(blocks, max_blocks=100):
     return "\n".join(lines)
 
 
-def extract_metadata(text, filename):
+def build_raw_text_for_metadata(blocks, head_blocks=80, tail_blocks=60):
+    """Lấy cả phần đầu (số hiệu, tên quy định, phạm vi) và phần cuối (điều khoản thi hành, hiệu lực)."""
+    if len(blocks) <= head_blocks + tail_blocks:
+        return blocks_to_text(blocks)
+    head_text = blocks_to_text(blocks[:head_blocks])
+    tail_text = blocks_to_text(blocks[-tail_blocks:])
+    return f"{head_text}\n\n[...]\n\n{tail_text}"
+
+
+def extract_metadata_rule(text, filename):
     text = normalize_unicode(text)
     metadata = {
         "source_file": filename,
@@ -481,7 +523,8 @@ def extract_metadata(text, filename):
         "issued_date_raw": None,
         "effective_date": None,
         "effective_date_raw": None,
-        "effective_rule": None,
+        "effective_note": None,
+        "target_audience": None,
     }
 
     type_match = re.search(r"\b(QUY ĐỊNH|QUY TRÌNH|QUY CHẾ|HƯỚNG DẪN|QUYẾT ĐỊNH|THÔNG BÁO)\b", text, re.I)
@@ -498,25 +541,28 @@ def extract_metadata(text, filename):
         metadata["issued_date"] = f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
         metadata["issued_date_raw"] = issued_date_match.group(0)
 
-    explicit_effective_match = re.search(r"(?:có\s+hiệu\s+lực|hiệu\s+lực\s+thi\s+hành).*?(?:từ|kể\s+từ)\s+ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})", text, re.I | re.S)
+    explicit_effective_match = re.search(
+        r"(?:có\s+hiệu\s+lực|hiệu\s+lực\s+thi\s+hành).*?(?:từ|kể\s+từ)\s+ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})\s+năm\s+(\d{4})",
+        text,
+        re.I | re.S,
+    )
     if explicit_effective_match:
         day, month, year = explicit_effective_match.groups()
         metadata["effective_date"] = f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
         metadata["effective_date_raw"] = explicit_effective_match.group(0)
+        metadata["effective_note"] = explicit_effective_match.group(0)
     else:
         effective_from_signing = re.search(r"(?:có\s+hiệu\s+lực|hiệu\s+lực\s+thi\s+hành).*?kể\s+từ\s+ngày\s+ký", text, re.I | re.S)
         if effective_from_signing:
-            metadata["effective_rule"] = "kể từ ngày ký"
+            metadata["effective_note"] = "kể từ ngày ký"
             metadata["effective_date"] = metadata["issued_date"]
 
     lines = [normalize_whitespace(line) for line in text.splitlines() if normalize_whitespace(line)]
     administrative_patterns = [r"^ĐẠI HỌC QUỐC GIA", r"^TRƯỜNG ĐẠI HỌC", r"^CỘNG HÒA", r"^Độc lập", r"^Số\s*:", r"^Thành phố Hồ Chí Minh"]
-    title_start = None
-    for index, line in enumerate(lines):
-        if re.search(r"\b(QUY ĐỊNH|QUY TRÌNH|QUY CHẾ|HƯỚNG DẪN|QUYẾT ĐỊNH|THÔNG BÁO)\b", line, re.I):
-            title_start = index
-            break
-
+    title_start = next(
+        (i for i, line in enumerate(lines) if re.search(r"\b(QUY ĐỊNH|QUY TRÌNH|QUY CHẾ|HƯỚNG DẪN|QUYẾT ĐỊNH|THÔNG BÁO)\b", line, re.I)),
+        None,
+    )
     if title_start is not None:
         title_parts = []
         for line in lines[title_start:title_start + 4]:
@@ -537,15 +583,57 @@ def extract_metadata(text, filename):
     metadata["doc_id"] = slugify_identifier(base_identifier)
     return metadata
 
+
+def enrich_metadata_with_llm(base_metadata, excerpt_text, model_name=DEFAULT_GEMINI_MODEL):
+    """Chỉ dùng LLM để bổ sung/chuẩn hóa các trường metadata còn thiếu; không đụng vào nội dung gốc."""
+    if genai is None or DocumentMetadataLLM is None:
+        return base_metadata
+
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        return base_metadata
+
+    try:
+        client = genai.Client(api_key=api_key)
+        prompt = (
+            "Bạn là bộ trích xuất metadata cho văn bản quy định/quy chế của Trường Đại học Công nghệ Thông tin (UIT).\n"
+            "Hãy trích xuất thông tin ngắn gọn, chính xác dựa trên đoạn trích đầu/cuối văn bản bên dưới.\n"
+            "Nếu thông tin không xuất hiện rõ ràng, hãy trả về null.\n\n"
+            f"Metadata hiện có từ rule: {json.dumps(base_metadata, ensure_ascii=False)}\n\n"
+            f"Đoạn trích văn bản:\n{excerpt_text[:8000]}"
+        )
+        response = client.models.generate_content(
+            model=model_name,
+            contents=prompt,
+            config={
+                "temperature": 0,
+                "response_mime_type": "application/json",
+                "response_schema": DocumentMetadataLLM,
+            },
+        )
+        parsed = json.loads(response.text) if response.text else {}
+        merged = dict(base_metadata)
+        for key in ["document_type", "document_title", "doc_number", "issued_date", "effective_date", "effective_note", "target_audience"]:
+            val = parsed.get(key)
+            if val is not None and str(val).strip() != "":
+                # Chỉ điền khi rule chưa có, hoặc dùng target_audience / effective_note chuẩn hóa
+                if not merged.get(key) or key in {"target_audience", "effective_note"}:
+                    merged[key] = normalize_whitespace(str(val))
+        merged["doc_id"] = slugify_identifier(merged.get("doc_number") or os.path.splitext(base_metadata["source_file"])[0])
+        return merged
+    except Exception as exc:
+        print(f"⚠️ LLM metadata fallback lỗi cho {base_metadata.get('source_file')}: {exc}")
+        return base_metadata
+
+
 # ============================================================
-# PHẦN 5: CLEAN — CHỈ XÓA NOISE CHẮC CHẮN
+# PHẦN 5: CLEAN — CHỈ XÓA NOISE RÕ RÀNG
 # ============================================================
 def clean_administrative(text):
     if not text:
         return ""
 
     text = normalize_unicode(text)
-
     full_line_noise_patterns = [
         r"^\s*TRƯỜNG\s+ĐẠI\s+HỌC\s+CÔNG\s+NGHỆ\s+THÔNG\s+TIN\s*$",
         r"^\s*ĐẠI\s+HỌC\s+QUỐC\s+GIA\s+(?:THÀNH\s+PHỐ\s+HỒ\s+CHÍ\s+MINH|TP\.?\s*HCM)\s*$",
@@ -569,12 +657,10 @@ def clean_administrative(text):
             continue
         if any(re.match(pattern, line, re.I) for pattern in full_line_noise_patterns):
             continue
-        line = re.sub(r"^inh\s+viên\b", "Sinh viên", line, flags=re.I)
-        line = re.sub(r"^iều\s+(\d+)", r"Điều \1", line, flags=re.I)
-        line = re.sub(r"^hương\s+([IVXLCDM\d]+)", r"Chương \1", line, flags=re.I)
         cleaned_lines.append(line)
 
     return normalize_whitespace("\n".join(cleaned_lines))
+
 
 def clean_blocks(blocks):
     cleaned = []
@@ -595,18 +681,29 @@ def clean_blocks(blocks):
         cleaned.append({**block, "type": detected_type, "content": content})
     return cleaned
 
+
 # ============================================================
 # PHẦN 6: HIERARCHICAL CHUNKING
-# Document -> Chapter -> Article(parent) -> Clause/Point(child)
 # ============================================================
-def make_context_prefix(document_metadata, chapter_number=None, chapter_title=None, article_number=None, article_title=None, clause_number=None, point_label=None):
+def make_context_prefix(
+    document_metadata,
+    chapter_number=None,
+    chapter_title=None,
+    article_number=None,
+    article_title=None,
+    clause_number=None,
+    point_label=None,
+):
     parts = []
     title = document_metadata.get("document_title")
     doc_number = document_metadata.get("doc_number")
+    audience = document_metadata.get("target_audience")
     if title:
         parts.append(title)
     if doc_number:
         parts.append(f"Số hiệu {doc_number}")
+    if audience:
+        parts.append(f"Đối tượng: {audience}")
     if chapter_number is not None or chapter_title:
         chapter_text = f"Chương {chapter_number}" if chapter_number is not None else "Chương"
         if chapter_title:
@@ -623,11 +720,31 @@ def make_context_prefix(document_metadata, chapter_number=None, chapter_title=No
         parts.append(f"Điểm {point_label}")
     return ". ".join(part.strip(" .") for part in parts if part).strip() + "."
 
-def make_retrieval_text(document_metadata, content, table_search_text="", chapter_number=None, chapter_title=None, article_number=None, article_title=None, clause_number=None, point_label=None):
-    prefix = make_context_prefix(document_metadata, chapter_number, chapter_title, article_number, article_title, clause_number, point_label)
+
+def make_retrieval_text(
+    document_metadata,
+    content,
+    table_search_text="",
+    chapter_number=None,
+    chapter_title=None,
+    article_number=None,
+    article_title=None,
+    clause_number=None,
+    point_label=None,
+):
+    prefix = make_context_prefix(
+        document_metadata,
+        chapter_number,
+        chapter_title,
+        article_number,
+        article_title,
+        clause_number,
+        point_label,
+    )
     body = normalize_whitespace(content)
     table_text = normalize_whitespace(table_search_text)
     return normalize_whitespace("\n".join(part for part in [prefix, body, table_text] if part))
+
 
 def create_child_chunks(document_metadata, parent, article_blocks):
     units = []
@@ -651,19 +768,38 @@ def create_child_chunks(document_metadata, parent, article_blocks):
     def flush_preamble():
         nonlocal preamble_parts
         if preamble_parts:
-            units.append({"unit_type": "preamble", "clause_number": None, "point_label": None, "parts": preamble_parts[:], "tables": [], "page": parent.get("page_start")})
+            units.append({
+                "unit_type": "preamble",
+                "clause_number": None,
+                "point_label": None,
+                "parts": preamble_parts[:],
+                "tables": [],
+                "page": parent.get("page_start"),
+            })
         preamble_parts = []
 
     for block in article_blocks:
         if block.get("type") == "table":
-            table_entry = {"raw": block.get("table", []), "markdown": table_to_markdown(block.get("table", [])), "search_text": table_to_search_text(block.get("table", [])), "page": block.get("page")}
+            table_entry = {
+                "raw": block.get("table", []),
+                "markdown": table_to_markdown(block.get("table", [])),
+                "search_text": table_to_search_text(block.get("table", [])),
+                "page": block.get("page"),
+            }
             if current_point is not None:
                 current_point["tables"].append(table_entry)
             elif current_clause is not None:
                 current_clause["tables"].append(table_entry)
             else:
                 flush_preamble()
-                units.append({"unit_type": "table", "clause_number": None, "point_label": None, "parts": [], "tables": [table_entry], "page": block.get("page")})
+                units.append({
+                    "unit_type": "table",
+                    "clause_number": None,
+                    "point_label": None,
+                    "parts": [],
+                    "tables": [table_entry],
+                    "page": block.get("page"),
+                })
             continue
 
         text = normalize_whitespace(block.get("content", ""))
@@ -676,12 +812,24 @@ def create_child_chunks(document_metadata, parent, article_blocks):
         if clause_match:
             flush_preamble()
             flush_clause()
-            current_clause = {"clause_number": clause_match.group(1), "point_label": None, "parts": [f"{clause_match.group(1)}. {clause_match.group(2)}"], "tables": [], "page": block.get("page")}
+            current_clause = {
+                "clause_number": clause_match.group(1),
+                "point_label": None,
+                "parts": [f"{clause_match.group(1)}. {clause_match.group(2)}"],
+                "tables": [],
+                "page": block.get("page"),
+            }
             continue
 
         if point_match and current_clause is not None:
             flush_point()
-            current_point = {"clause_number": current_clause.get("clause_number"), "point_label": point_match.group(1).lower(), "parts": [f"{point_match.group(1).lower()}) {point_match.group(2)}"], "tables": [], "page": block.get("page")}
+            current_point = {
+                "clause_number": current_clause.get("clause_number"),
+                "point_label": point_match.group(1).lower(),
+                "parts": [f"{point_match.group(1).lower()}) {point_match.group(2)}"],
+                "tables": [],
+                "page": block.get("page"),
+            }
             continue
 
         if current_point is not None:
@@ -698,18 +846,16 @@ def create_child_chunks(document_metadata, parent, article_blocks):
     sequence = 0
     for unit in units:
         content = normalize_whitespace("\n".join(unit.get("parts", [])))
-        table_markdowns = [table["markdown"] for table in unit.get("tables", []) if table.get("markdown")]
-        table_search_texts = [table["search_text"] for table in unit.get("tables", []) if table.get("search_text")]
-        display_content = normalize_whitespace("\n\n".join(part for part in [content, *table_markdowns] if part))
+        table_markdowns = [t["markdown"] for t in unit.get("tables", []) if t.get("markdown")]
+        table_search_texts = [t["search_text"] for t in unit.get("tables", []) if t.get("search_text")]
+        display_content = normalize_whitespace("\n\n".join(p for p in [content, *table_markdowns] if p))
         searchable_table_text = normalize_whitespace(" ".join(table_search_texts))
 
         if not display_content and not searchable_table_text:
             continue
 
         fallback_text = display_content or searchable_table_text
-        split_parts = split_text_by_tokens(fallback_text, MAX_CHILD_TOKENS, CHILD_TOKEN_OVERLAP)
-        if not split_parts:
-            split_parts = [fallback_text]
+        split_parts = split_text_by_tokens(fallback_text, MAX_CHILD_TOKENS, CHILD_TOKEN_OVERLAP) or [fallback_text]
 
         for split_index, split_content in enumerate(split_parts, start=1):
             sequence += 1
@@ -717,7 +863,17 @@ def create_child_chunks(document_metadata, parent, article_blocks):
             point_label = unit.get("point_label")
             suffix_parts = [parent["parent_id"], unit.get("unit_type"), clause_number, point_label, split_index]
             chunk_id = f"{document_metadata['doc_id']}_C_{stable_id(*suffix_parts)}"
-            retrieval_text = make_retrieval_text(document_metadata, split_content, searchable_table_text if split_index == 1 else "", parent.get("chapter_number"), parent.get("chapter_title"), parent.get("article_number"), parent.get("article_title"), clause_number, point_label)
+            retrieval_text = make_retrieval_text(
+                document_metadata,
+                split_content,
+                searchable_table_text if split_index == 1 else "",
+                parent.get("chapter_number"),
+                parent.get("chapter_title"),
+                parent.get("article_number"),
+                parent.get("article_title"),
+                clause_number,
+                point_label,
+            )
 
             children.append({
                 "chunk_id": chunk_id,
@@ -734,6 +890,8 @@ def create_child_chunks(document_metadata, parent, article_blocks):
                     "doc_number": document_metadata.get("doc_number"),
                     "issued_date": document_metadata.get("issued_date"),
                     "effective_date": document_metadata.get("effective_date"),
+                    "effective_note": document_metadata.get("effective_note"),
+                    "target_audience": document_metadata.get("target_audience"),
                     "chapter_number": parent.get("chapter_number"),
                     "chapter_title": parent.get("chapter_title"),
                     "article_number": parent.get("article_number"),
@@ -747,6 +905,7 @@ def create_child_chunks(document_metadata, parent, article_blocks):
             })
 
     return children
+
 
 def build_parent_chunk(document_metadata, chapter_number, chapter_title, article_number, article_title, article_blocks, parent_sequence):
     content_parts = []
@@ -772,7 +931,15 @@ def build_parent_chunk(document_metadata, chapter_number, chapter_title, article
     parent_content = normalize_whitespace("\n\n".join(content_parts))
     parent_seed = [document_metadata["doc_id"], chapter_number, chapter_title, article_number, article_title, parent_sequence]
     parent_id = f"{document_metadata['doc_id']}_P_{stable_id(*parent_seed)}"
-    retrieval_text = make_retrieval_text(document_metadata, parent_content, " ".join(table["search_text"] for table in tables if table.get("search_text")), chapter_number, chapter_title, article_number, article_title)
+    retrieval_text = make_retrieval_text(
+        document_metadata,
+        parent_content,
+        " ".join(t["search_text"] for t in tables if t.get("search_text")),
+        chapter_number,
+        chapter_title,
+        article_number,
+        article_title,
+    )
 
     return {
         "parent_id": parent_id,
@@ -784,10 +951,14 @@ def build_parent_chunk(document_metadata, chapter_number, chapter_title, article
         "chapter_title": chapter_title,
         "article_number": article_number,
         "article_title": article_title,
+        "target_audience": document_metadata.get("target_audience"),
+        "effective_date": document_metadata.get("effective_date"),
+        "effective_note": document_metadata.get("effective_note"),
         "page_start": min(pages) if pages else None,
         "page_end": max(pages) if pages else None,
         "tables": tables,
     }
+
 
 def process_blocks_to_hierarchy(blocks, document_metadata):
     parents = []
@@ -805,7 +976,15 @@ def process_blocks_to_hierarchy(blocks, document_metadata):
         if not current_article_blocks:
             return
         parent_sequence += 1
-        parent = build_parent_chunk(document_metadata, current_chapter_number, current_chapter_title, current_article_number, current_article_title, current_article_blocks, parent_sequence)
+        parent = build_parent_chunk(
+            document_metadata,
+            current_chapter_number,
+            current_chapter_title,
+            current_article_number,
+            current_article_title,
+            current_article_blocks,
+            parent_sequence,
+        )
         if parent["content"]:
             parents.append(parent)
             children.extend(create_child_chunks(document_metadata, parent, current_article_blocks))
@@ -813,46 +992,26 @@ def process_blocks_to_hierarchy(blocks, document_metadata):
 
     for block in blocks:
         block_type = block.get("type")
-
         if block_type == "chapter":
             flush_article()
             current_chapter_number, current_chapter_title = parse_chapter_heading(block.get("content", ""))
             current_article_number = None
             current_article_title = None
             continue
-
         if block_type == "article":
             flush_article()
             current_article_number, current_article_title = parse_article_heading(block.get("content", ""))
             continue
-
         current_article_blocks.append(block)
 
     flush_article()
     return parents, children
 
+
 # ============================================================
 # PHẦN 7: PIPELINE CHÍNH
 # ============================================================
-# DEBUG_PHRASE = "có quan hệ ruột thịt"
-# def debug_find_phrase(blocks, phrase, label):
-#     phrase = phrase.lower()
-
-#     for i, block in enumerate(blocks):
-#         if block.get("type") == "table":
-#             text = table_to_search_text(block.get("table", []))
-#         else:
-#             text = block.get("content", "")
-
-#         if phrase in text.lower():
-#             print(f"✅ [{label}] FOUND block={i}")
-#             print(text)
-#             return True
-
-#     print(f"❌ [{label}] NOT FOUND")
-#     return False
-
-def process_single_file(file_path):
+def process_single_file(file_path, use_llm_metadata=False, gemini_model=DEFAULT_GEMINI_MODEL):
     filename = os.path.basename(file_path)
     extension = os.path.splitext(filename)[1].lower()
 
@@ -867,13 +1026,16 @@ def process_single_file(file_path):
         print(f"⚠️ Không có dữ liệu hợp lệ trong {filename}")
         return None
 
-    raw_text_for_metadata = build_raw_text_for_metadata(raw_blocks)
-    document_metadata = extract_metadata(raw_text_for_metadata, filename)
+    metadata_excerpt = build_raw_text_for_metadata(raw_blocks)
+    document_metadata = extract_metadata_rule(metadata_excerpt, filename)
     document_metadata["source_type"] = extension.lstrip(".")
+
+    if use_llm_metadata:
+        document_metadata = enrich_metadata_with_llm(document_metadata, metadata_excerpt, model_name=gemini_model)
 
     cleaned_blocks = clean_blocks(raw_blocks)
     parents, chunks = process_blocks_to_hierarchy(cleaned_blocks, document_metadata)
-    
+
     return {
         "doc_id": document_metadata["doc_id"],
         "source_file": filename,
@@ -885,39 +1047,61 @@ def process_single_file(file_path):
             "clean_blocks": len(cleaned_blocks),
             "parents": len(parents),
             "chunks": len(chunks),
+            "missing_effective_date": document_metadata.get("effective_date") is None,
+            "missing_target_audience": document_metadata.get("target_audience") is None,
         },
     }
 
-def process_pipeline(folder_path):
-    result = {"schema_version": "3.0", "documents": []}
+
+def process_pipeline(folder_path, use_llm_metadata=False, gemini_model=DEFAULT_GEMINI_MODEL):
+    result = {"schema_version": "3.1", "documents": []}
 
     if not os.path.isdir(folder_path):
         raise FileNotFoundError(f"Không tìm thấy thư mục dữ liệu: {folder_path}")
 
-    filenames = sorted(os.listdir(folder_path))
-    supported_files = [name for name in filenames if os.path.splitext(name)[1].lower() in SUPPORTED_EXTENSIONS and not name.startswith("~$")]
+    supported_files = [
+        name for name in sorted(os.listdir(folder_path))
+        if os.path.splitext(name)[1].lower() in SUPPORTED_EXTENSIONS and not name.startswith("~$")
+    ]
 
     print(f"📚 Tìm thấy {len(supported_files)} file cần xử lý.")
-
     for index, filename in enumerate(supported_files, start=1):
         file_path = os.path.join(folder_path, filename)
         print(f"[{index}/{len(supported_files)}] Processing: {filename}")
         try:
-            document = process_single_file(file_path)
+            document = process_single_file(file_path, use_llm_metadata=use_llm_metadata, gemini_model=gemini_model)
             if document is not None:
                 result["documents"].append(document)
-                print(f"   ✅ parents={document['stats']['parents']} | chunks={document['stats']['chunks']}")
+                print(
+                    f"   ✅ parents={document['stats']['parents']} | chunks={document['stats']['chunks']} "
+                    f"| no_eff_date={document['stats']['missing_effective_date']} "
+                    f"| no_audience={document['stats']['missing_target_audience']}"
+                )
         except Exception as exc:
             print(f"   ❌ Lỗi {filename}: {exc}")
 
     return result
+
 
 def save_json(data, output_path):
     with open(output_path, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)
     print(f"✅ Đã lưu dataset: {output_path}")
 
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Xử lý văn bản quy định UIT thành dataset phân cấp Parent-Child.")
+    parser.add_argument("--data-dir", default=DATA_DIR, help=f"Thư mục chứa file .docx/.pdf. Mặc định: {DATA_DIR}")
+    parser.add_argument("--output", default=OUTPUT_JSON, help=f"File JSON đầu ra. Mặc định: {OUTPUT_JSON}")
+    parser.add_argument("--convert-doc", action="store_true", help="Chuyển .doc sang .docx (chỉ hỗ trợ Windows có MS Word).")
+    parser.add_argument("--use-llm-metadata", action="store_true", help="Dùng Gemini structured output để chuẩn hóa/bổ sung metadata.")
+    parser.add_argument("--gemini-model", default=DEFAULT_GEMINI_MODEL, help=f"Model Gemini. Mặc định: {DEFAULT_GEMINI_MODEL}")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    convert_doc_to_docx(DATA_DIR)
-    final_data = process_pipeline(DATA_DIR)
-    save_json(final_data, OUTPUT_JSON)
+    args = parse_args()
+    if args.convert_doc:
+        convert_doc_to_docx(args.data_dir)
+    final_data = process_pipeline(args.data_dir, use_llm_metadata=args.use_llm_metadata, gemini_model=args.gemini_model)
+    save_json(final_data, args.output)

@@ -3,10 +3,7 @@ import uitLogo from './assets/logo_uit.webp';
 import './App.css';
 import { Send, Paperclip, Smile, MoreHorizontal, GraduationCap, LayoutGrid, Building2, Briefcase } from 'lucide-react';
 
-interface Message {
-  role: 'user' | 'bot';
-  text: string;
-}
+
 interface Message {
   role: 'user' | 'bot';
   text: string;
@@ -42,31 +39,54 @@ const App = () => {
     try {
       const response = await fetch('http://localhost:8000/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
           query: messageText,
           history: updatedHistory
         }),
       });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Backend ${response.status}: ${errorText}`);
+      }
+
       const data = await response.json();
-      
-      // Thêm phản hồi từ Bot
+
+      if (!data.reply) {
+        throw new Error('Backend không trả về field reply');
+      }
+
       const botReply = data.reply;
       setMessages((prev) => [...prev, { role: 'bot', text: botReply }]);
       const botHistoryMsg = { role: 'assistant', content: botReply };
       setChatHistory([...updatedHistory, botHistoryMsg]);
     } catch (error) {
-      setMessages((prev) => [...prev, { role: 'bot', text: 'Lỗi kết nối server Backend!' }]);
+      console.error('Backend error:', error);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'bot',
+          text: `Lỗi kết nối Backend: ${
+            error instanceof Error
+              ? error.message
+              : 'Unknown error'
+          }`
+        }
+      ]);
     } finally {
       setLoading(false);
     }
   };
 
   const suggestions = [
-    { icon: <GraduationCap size={20} />, text: 'Thông tin tuyển sinh năm 2025?' },
+    { icon: <GraduationCap size={20} />, text: 'Các học bổng tại UIT?' },
     { icon: <LayoutGrid size={20} />, text: 'Các ngành đào tạo tại UIT?' },
-    { icon: <Building2 size={20} />, text: 'Cơ sở vật chất của trường?' },
-    { icon: <Briefcase size={20} />, text: 'Cơ hội việc làm sau tốt nghiệp?' },
+    { icon: <Building2 size={20} />, text: 'Quy định về Khóa luận tốt nghiệp?' },
+    { icon: <Briefcase size={20} />, text: 'Quy định tuyển sinh sau đại học?' },
   ];
  
   return (

@@ -1,0 +1,22 @@
+{
+  "train_path": "C:\\MyD\\University\\Project\\Chatbot_UIT\\data_csv\\train.csv",
+  "val_path": "C:\\MyD\\University\\Project\\Chatbot_UIT\\data_csv\\val.csv",
+  "embedding_model": "bkai-foundation-models/vietnamese-bi-encoder",
+  "device": "cpu",
+  "rows": 8782,
+  "train_rows": 7806,
+  "val_rows": 976,
+  "lexical_candidates": 233,
+  "acronym_candidates": 226,
+  "acronyms_auto_approved": 61,
+  "alias_candidates": 24085,
+  "aliases_auto_approved": 107,
+  "aliases_review": 5965,
+  "aliases_low_confidence": 18013,
+  "thresholds": {
+    "alias_similarity_min": 0.76,
+    "alias_review_threshold": 0.82,
+    "alias_auto_threshold": 0.92,
+    "alias_min_support_auto": 2
+  }
+}

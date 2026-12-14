@@ -13,16 +13,21 @@ dist-ssr/
 *.local
 
 # --- Data & ML (Cực kỳ quan trọng cho dự án RAG của bạn) ---
-data_raw/
-data_preproc/
-data_csv/
+data_*/ 
+!data_preprocessing/ 
 evaluate/
-data_preprocessing/uit_dataset_v2.json
-data_preprocessing/uit_dataset.json
-data_preprocessing/convert.py
+benchmark*/
+retrieval_diagnostic_k/
+test.py
+review_vocabulary.py
+uit_rag_evaluation.rar
 # Loại bỏ các folder index của FAISS vì chúng rất nặng
 uit_faiss_index/
+uit_dataset.json
 v2_uit_faiss_index/
+v2_uit_dataset.json
+parent_store.json
+
 *.faiss
 *.pkl
 

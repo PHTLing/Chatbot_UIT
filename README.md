@@ -90,5 +90,28 @@ npm install
 npm run dev
 ```
 
+User Query
+    ↓
+Query Normalization
+    ↓
+Query Analyzer
+    ├── acronym / identifier?
+    ├── alias / synonym?
+    └── normal semantic query
+    ↓
+Query Expansion
+    ↓
+┌──────────────┬──────────────┬────────────────┐
+│ Dense Search │ BM25 Search  │ Exact Lexical  │
+└──────────────┴──────────────┴────────────────┘
+                ↓
+               RRF
+                ↓
+            PhoRanker
+                ↓
+         Parent Expansion
+                ↓
+               LLM
+
 
 

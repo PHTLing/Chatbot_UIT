@@ -1,0 +1,26 @@
+{
+  "csv": "data_csv/test_100_v2.csv",
+  "core_module": "ai_core",
+  "question_column": "question",
+  "extractive_column": "extractive answer",
+  "abstractive_column": "abstractive answer",
+  "context_column_debug_only": "context",
+  "article_column_debug_only": "article",
+  "document_column_debug_only": "document",
+  "document_used_for_scoring": false,
+  "article_used_for_scoring": false,
+  "context_used_as_gold": false,
+  "evidence_threshold": 0.72,
+  "relevant_chunk_threshold": 0.55,
+  "ks": [
+    1,
+    3,
+    5,
+    8
+  ],
+  "judge_provider": null,
+  "judge_model": null,
+  "ragas_extended": false,
+  "semantic_similarity": true,
+  "samples": 100
+}

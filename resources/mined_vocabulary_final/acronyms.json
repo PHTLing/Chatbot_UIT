@@ -1,0 +1,754 @@
+{
+  "SE": {
+    "canonical": "Công nghệ phần mềm, Software Engineering",
+    "type": "acronym",
+    "confidence": 0.9633,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_faculty_reverse"
+  },
+  "CE": {
+    "canonical": "Kỹ thuật máy tính, Computer Engineering",
+    "type": "acronym",
+    "confidence": 0.9675,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "CS": {
+    "canonical": "Khoa học Máy tính, Computer Science",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "NT": {
+    "canonical": "Mạng máy tính & Truyền thông",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "PH":{
+    "canonical": "Điện tử, mạch số, vật lý",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "ME":{
+    "canonical": "Mã môn Giáo dục quốc phòng",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "PE":{
+    "canonical": "Mã môn Giáo dục thể chất",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "SS":{
+    "canonical": "Mã ký tự trong mã môn học đối với môn Lý luận chính trị, kỹ năng và các môn xã hội",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "TCHPCT": {
+    "canonical": "tổng số tín chỉ học phí của các môn học cải thiện",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 79,
+    "train_support": 70,
+    "val_support": 9,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "TCHPHL": {
+    "canonical": "tổng số tín chỉ học phí của các môn học lại",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 79,
+    "train_support": 70,
+    "val_support": 9,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "TCHPHM": {
+    "canonical": "tổng số tín chỉ học phí của các môn học mới",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 79,
+    "train_support": 70,
+    "val_support": 9,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HPGH": {
+    "canonical": "học phí gia hạn",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 61,
+    "train_support": 56,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HPHK": {
+    "canonical": "học phí học kỳ, là khoản tiền sinh viên phải đóng khi có đăng ký học phần mới trong học kỳ chính",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 59,
+    "train_support": 54,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HPHKC": {
+    "canonical": "học phí học kỳ cuối cùng theo thiết kế chương trình đào tạo. (Ví dụ : nếu CTĐT có thời gian thiết kế là 4 năm thì học kỳ",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 59,
+    "train_support": 54,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HPTCCT": {
+    "canonical": "mức đơn giá học phí cho loại tín chỉ học phí học cải thiện",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 59,
+    "train_support": 54,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HPTCHL": {
+    "canonical": "mức đơn giá học phí cho loại tín chỉ học phí học lại",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 59,
+    "train_support": 54,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HPTCHM": {
+    "canonical": "mức đơn giá học phí cho loại tín chỉ học phí học mới",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 59,
+    "train_support": 54,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HT1": {
+    "canonical": "hình thức 1",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 57,
+    "train_support": 52,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "HT2": {
+    "canonical": "hình thức 2, 1 TCTH tương đương 1 TCHP",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 56,
+    "train_support": 51,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "ĐTTX": {
+    "canonical": "Đào tạo từ xa",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 55,
+    "train_support": 51,
+    "val_support": 4,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "TCHP": {
+    "canonical": "tín chỉ học phí",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 54,
+    "train_support": 49,
+    "val_support": 5,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "TGMH": {
+    "canonical": "Trợ giảng môn học, có nhiệm vụ nắm vững đề cương môn học, phối hợp chặt chẽ với GVMH (giảng viên môn học) để đạt chất lượng giảng dạy tốt nhất",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 52,
+    "train_support": 46,
+    "val_support": 6,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "CTTT": {
+    "canonical": "Chương trình tiên tiến",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 49,
+    "train_support": 42,
+    "val_support": 7,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "KLTN": {
+    "canonical": "Khóa luận tốt nghiệp",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 39,
+    "train_support": 35,
+    "val_support": 4,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "NNCM": {
+    "canonical": "Ngoại ngữ chuyên môn",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 38,
+    "train_support": 32,
+    "val_support": 6,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "ĐTSĐH": {
+    "canonical": "Phòng Đào tạo Sau đại học",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 33,
+    "train_support": 29,
+    "val_support": 4,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "CNTT": {
+    "canonical": "Công nghệ Thông tin",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 32,
+    "train_support": 28,
+    "val_support": 4,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "ĐTĐH": {
+    "canonical": "Phòng Đào tạo đại học, Trường Đại học Công nghệ Thông tin",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 32,
+    "train_support": 28,
+    "val_support": 4,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "CVHT": {
+    "canonical": "Cố vấn học tập, mỗi lớp sinh hoạt do một CVHT phụ trách, CVHT do đơn vị chuyên môn đề xuất vào đầu mỗi năm học",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 27,
+    "train_support": 24,
+    "val_support": 3,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "ĐHCNTT": {
+    "canonical": "Đại học Công nghệ Thông tin",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 26,
+    "train_support": 19,
+    "val_support": 7,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "CBHD": {
+    "canonical": "Cán bộ hướng dẫn",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 24,
+    "train_support": 21,
+    "val_support": 3,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "CBPB": {
+    "canonical": "Cán bộ phản biện",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 24,
+    "train_support": 21,
+    "val_support": 3,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "TV": {
+    "canonical": "Thành viên",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 24,
+    "train_support": 21,
+    "val_support": 3,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "CBCT": {
+    "canonical": "Cán bộ coi thi",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "GV": {
+    "canonical": "Viên chức/người lao động là giảng viên của Trường",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "NCV": {
+    "canonical": "Viên chức/người lao động là nghiên cứu viên của Trường",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "P.KHTC": {
+    "canonical": "Phòng Kế hoạch Tài chính",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "QLĐT": {
+    "canonical": "Hệ thống phần mềm quản lý đào tạo của Trường (https://daa.uit.edu.vn)",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon",
+    "review_status": "approved"
+  },
+  "SV": {
+    "canonical": "Sinh viên",
+    "type": "acronym",
+    "confidence": 0.9948,
+    "support": 61,
+    "train_support": 54,
+    "val_support": 7,
+    "source_types": "explicit_colon|canonical_parentheses",
+    "review_status": "approved"
+  },
+  "P.ĐTĐH": {
+    "canonical": "Phòng Đào tạo Đại học",
+    "type": "acronym",
+    "confidence": 0.9939,
+    "support": 66,
+    "train_support": 61,
+    "val_support": 5,
+    "source_types": "explicit_colon|canonical_parentheses",
+    "review_status": "approved"
+  },
+  "TLTN": {
+    "canonical": "Nhận phiếu trả lời trắc nghiệm",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 176,
+    "train_support": 160,
+    "val_support": 16,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "PĐTĐH": {
+    "canonical": "Phòng Đào tạo Đại học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 152,
+    "train_support": 137,
+    "val_support": 15,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "PTCHC": {
+    "canonical": "Phòng Tổ chức Hành chính",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 151,
+    "train_support": 138,
+    "val_support": 13,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "PTTPC-ĐBCL": {
+    "canonical": "Phòng Thanh tra - Pháp chế - Đảm bảo Chất lượng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 151,
+    "train_support": 137,
+    "val_support": 14,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "PĐTSĐH-KHCN": {
+    "canonical": "Phòng Đào tạo Sau đại học & Khoa học Công nghệ",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 150,
+    "train_support": 137,
+    "val_support": 13,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐTBTL": {
+    "canonical": "Điểm trung bình chung tích lũy",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 84,
+    "train_support": 78,
+    "val_support": 6,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐVQLMH": {
+    "canonical": "Đơn vị quản lý môn học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 81,
+    "train_support": 75,
+    "val_support": 6,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "GVMH": {
+    "canonical": "Giảng viên giảng dạy môn học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 76,
+    "train_support": 68,
+    "val_support": 8,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "STCTL": {
+    "canonical": "Số tín chỉ tích lũy",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 69,
+    "train_support": 58,
+    "val_support": 11,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "CTTN": {
+    "canonical": "Chương trình tài năng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 65,
+    "train_support": 56,
+    "val_support": 9,
+    "source_types": "explicit_is",
+    "review_status": "approved"
+  },
+  "TTPC-ĐBCL": {
+    "canonical": "Thanh tra - Pháp chế - Đảm bảo chất lượng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 63,
+    "train_support": 54,
+    "val_support": 9,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐKHP": {
+    "canonical": "Đăng ký học phần",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 59,
+    "train_support": 52,
+    "val_support": 7,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐTBC": {
+    "canonical": "Điểm trung bình chung",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 54,
+    "train_support": 47,
+    "val_support": 7,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐTBCTL": {
+    "canonical": "Điểm trung bình chung tích lũy",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 54,
+    "train_support": 47,
+    "val_support": 7,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐTBHK": {
+    "canonical": "Điểm trung bình học kỳ",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 54,
+    "train_support": 47,
+    "val_support": 7,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "KHĐT": {
+    "canonical": "Hội đồng Khoa học-Đào tạo",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 53,
+    "train_support": 45,
+    "val_support": 8,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "DHKH": {
+    "canonical": "Phương thức dạy học kết hợp",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 50,
+    "train_support": 45,
+    "val_support": 5,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "TGTH": {
+    "canonical": "Trợ giảng thực hành",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 50,
+    "train_support": 44,
+    "val_support": 6,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "DHTT": {
+    "canonical": "Phương thức dạy học trực tuyến",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 49,
+    "train_support": 44,
+    "val_support": 5,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "TGLT": {
+    "canonical": "Trợ giảng lý thuyết",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 49,
+    "train_support": 43,
+    "val_support": 6,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "CTĐT": {
+    "canonical": "Chương trình đào tạo",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 45,
+    "train_support": 41,
+    "val_support": 4,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐHNN": {
+    "canonical": "Đại học đối tác nước ngoài",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 44,
+    "train_support": 38,
+    "val_support": 6,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐMCT": {
+    "canonical": "Định mức coi thi của GV",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 44,
+    "train_support": 39,
+    "val_support": 5,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "ĐVCM": {
+    "canonical": "Đơn vị chuyên môn phụ trách đào tạo trình độ Đại học/Sau đại học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 41,
+    "train_support": 34,
+    "val_support": 7,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "CBGD": {
+    "canonical": "Cán bộ giảng dạy",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 40,
+    "train_support": 34,
+    "val_support": 6,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "TLTK": {
+    "canonical": "Tài liệu tham khảo",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 40,
+    "train_support": 37,
+    "val_support": 3,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "SHD": {
+    "canonical": "Sách hướng dẫn",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 39,
+    "train_support": 36,
+    "val_support": 3,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "GT": {
+    "canonical": "Sách giáo trình",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 38,
+    "train_support": 35,
+    "val_support": 3,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "CEFR": {
+    "canonical": "Có trình độ tiếng Anh/tiếng Nhật tối thiểu tương đương cấp độ C1 tham chiếu theo khung Châu Âu",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 33,
+    "train_support": 31,
+    "val_support": 2,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "BL": {
+    "canonical": "Bảo lưu",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 24,
+    "train_support": 21,
+    "val_support": 3,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "NCKH": {
+    "canonical": "Nghiên cứu khoa học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 21,
+    "train_support": 15,
+    "val_support": 6,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "CLC": {
+    "canonical": "chương trình chất lượng cao",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 20,
+    "train_support": 17,
+    "val_support": 3,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "LT": {
+    "canonical": "chương trình liên thông từ cao đẳng lên đại học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 20,
+    "train_support": 17,
+    "val_support": 3,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "VB2": {
+    "canonical": "chương trình văn bằng hai",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 20,
+    "train_support": 17,
+    "val_support": 3,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "CTC": {
+    "canonical": "Chương trình chuẩn",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 18,
+    "train_support": 16,
+    "val_support": 2,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  },
+  "MOU": {
+    "canonical": "đơn vị có ký kết hợp tác",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 3,
+    "train_support": 2,
+    "val_support": 1,
+    "source_types": "canonical_parentheses",
+    "review_status": "approved"
+  }
+}

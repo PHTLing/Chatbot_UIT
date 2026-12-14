@@ -1,0 +1,2099 @@
+{
+  "sv": {
+    "surface": "SV",
+    "type": "acronym_or_identifier",
+    "total_count": 10908,
+    "question_count": 141,
+    "context_count": 10048,
+    "answer_count": 700,
+    "exact_weight": 1.5
+  },
+  "quy": {
+    "surface": "QUY",
+    "type": "acronym_or_identifier",
+    "total_count": 9773,
+    "question_count": 31,
+    "context_count": 182,
+    "answer_count": 25,
+    "exact_weight": 1.5
+  },
+  "cbct": {
+    "surface": "CBCT",
+    "type": "acronym_or_identifier",
+    "total_count": 7235,
+    "question_count": 171,
+    "context_count": 6663,
+    "answer_count": 398,
+    "exact_weight": 1.5
+  },
+  "đttx": {
+    "surface": "ĐTTX",
+    "type": "acronym_or_identifier",
+    "total_count": 4738,
+    "question_count": 334,
+    "context_count": 3485,
+    "answer_count": 878,
+    "exact_weight": 1.5
+  },
+  "kltn": {
+    "surface": "KLTN",
+    "type": "acronym_or_identifier",
+    "total_count": 4576,
+    "question_count": 323,
+    "context_count": 3226,
+    "answer_count": 669,
+    "exact_weight": 1.5
+  },
+  "ctđt": {
+    "surface": "CTĐT",
+    "type": "acronym_or_identifier",
+    "total_count": 3699,
+    "question_count": 141,
+    "context_count": 2784,
+    "answer_count": 593,
+    "exact_weight": 1.5
+  },
+  "đtđh": {
+    "surface": "ĐTĐH",
+    "type": "acronym_or_identifier",
+    "total_count": 3242,
+    "question_count": 106,
+    "context_count": 2682,
+    "answer_count": 449,
+    "exact_weight": 1.5
+  },
+  "cttn": {
+    "surface": "CTTN",
+    "type": "acronym_or_identifier",
+    "total_count": 3042,
+    "question_count": 187,
+    "context_count": 2244,
+    "answer_count": 428,
+    "exact_weight": 1.5
+  },
+  "đhqg-hcm": {
+    "surface": "ĐHQG-HCM",
+    "type": "acronym_or_identifier",
+    "total_count": 2946,
+    "question_count": 36,
+    "context_count": 2464,
+    "answer_count": 446,
+    "exact_weight": 1.5
+  },
+  "tin": {
+    "surface": "TIN",
+    "type": "acronym_or_identifier",
+    "total_count": 2713,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "cttt": {
+    "surface": "CTTT",
+    "type": "acronym_or_identifier",
+    "total_count": 2495,
+    "question_count": 223,
+    "context_count": 1793,
+    "answer_count": 418,
+    "exact_weight": 1.5
+  },
+  "đhcntt": {
+    "surface": "ĐHCNTT",
+    "type": "acronym_or_identifier",
+    "total_count": 2400,
+    "question_count": 95,
+    "context_count": 1818,
+    "answer_count": 433,
+    "exact_weight": 1.5
+  },
+  "clc": {
+    "surface": "CLC",
+    "type": "acronym_or_identifier",
+    "total_count": 2119,
+    "question_count": 265,
+    "context_count": 1379,
+    "answer_count": 445,
+    "exact_weight": 1.5
+  },
+  "toeic": {
+    "surface": "TOEIC",
+    "type": "acronym_or_identifier",
+    "total_count": 2028,
+    "question_count": 36,
+    "context_count": 1757,
+    "answer_count": 235,
+    "exact_weight": 1.5
+  },
+  "ct": {
+    "surface": "CT",
+    "type": "acronym_or_identifier",
+    "total_count": 1948,
+    "question_count": 205,
+    "context_count": 1309,
+    "answer_count": 404,
+    "exact_weight": 1.5
+  },
+  "tltn": {
+    "surface": "TLTN",
+    "type": "acronym_or_identifier",
+    "total_count": 1946,
+    "question_count": 8,
+    "context_count": 1848,
+    "answer_count": 90,
+    "exact_weight": 1.5
+  },
+  "đh": {
+    "surface": "ĐH",
+    "type": "acronym_or_identifier",
+    "total_count": 1796,
+    "question_count": 158,
+    "context_count": 1203,
+    "answer_count": 403,
+    "exact_weight": 1.5
+  },
+  "đvqlmh": {
+    "surface": "ĐVQLMH",
+    "type": "acronym_or_identifier",
+    "total_count": 1728,
+    "question_count": 52,
+    "context_count": 1368,
+    "answer_count": 308,
+    "exact_weight": 1.5
+  },
+  "theo": {
+    "surface": "THEO",
+    "type": "acronym_or_identifier",
+    "total_count": 1625,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "cbgd": {
+    "surface": "CBGD",
+    "type": "acronym_or_identifier",
+    "total_count": 1618,
+    "question_count": 101,
+    "context_count": 1348,
+    "answer_count": 169,
+    "exact_weight": 1.5
+  },
+  "cbhd": {
+    "surface": "CBHD",
+    "type": "acronym_or_identifier",
+    "total_count": 1559,
+    "question_count": 52,
+    "context_count": 1278,
+    "answer_count": 229,
+    "exact_weight": 1.5
+  },
+  "dhtt": {
+    "surface": "DHTT",
+    "type": "acronym_or_identifier",
+    "total_count": 1500,
+    "question_count": 94,
+    "context_count": 963,
+    "answer_count": 280,
+    "exact_weight": 1.5
+  },
+  "dhkh": {
+    "surface": "DHKH",
+    "type": "acronym_or_identifier",
+    "total_count": 1497,
+    "question_count": 88,
+    "context_count": 963,
+    "answer_count": 283,
+    "exact_weight": 1.5
+  },
+  "đvcm": {
+    "surface": "ĐVCM",
+    "type": "acronym_or_identifier",
+    "total_count": 1451,
+    "question_count": 94,
+    "context_count": 1060,
+    "answer_count": 297,
+    "exact_weight": 1.5
+  },
+  "ctgt": {
+    "surface": "CTGT",
+    "type": "acronym_or_identifier",
+    "total_count": 1424,
+    "question_count": 64,
+    "context_count": 1040,
+    "answer_count": 320,
+    "exact_weight": 1.5
+  },
+  "cbpb": {
+    "surface": "CBPB",
+    "type": "acronym_or_identifier",
+    "total_count": 1404,
+    "question_count": 47,
+    "context_count": 1152,
+    "answer_count": 205,
+    "exact_weight": 1.5
+  },
+  "đhqg": {
+    "surface": "ĐHQG",
+    "type": "acronym_or_identifier",
+    "total_count": 1205,
+    "question_count": 41,
+    "context_count": 854,
+    "answer_count": 290,
+    "exact_weight": 1.5
+  },
+  "cho": {
+    "surface": "CHO",
+    "type": "acronym_or_identifier",
+    "total_count": 1173,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "gvmh": {
+    "surface": "GVMH",
+    "type": "acronym_or_identifier",
+    "total_count": 1157,
+    "question_count": 49,
+    "context_count": 869,
+    "answer_count": 201,
+    "exact_weight": 1.5
+  },
+  "tgmh": {
+    "surface": "TGMH",
+    "type": "acronym_or_identifier",
+    "total_count": 893,
+    "question_count": 27,
+    "context_count": 694,
+    "answer_count": 123,
+    "exact_weight": 1.5
+  },
+  "đtbhk": {
+    "surface": "ĐTBHK",
+    "type": "acronym_or_identifier",
+    "total_count": 879,
+    "question_count": 24,
+    "context_count": 754,
+    "answer_count": 101,
+    "exact_weight": 1.5
+  },
+  "ielts": {
+    "surface": "IELTS",
+    "type": "acronym_or_identifier",
+    "total_count": 863,
+    "question_count": 26,
+    "context_count": 742,
+    "answer_count": 95,
+    "exact_weight": 1.5
+  },
+  "gd": {
+    "surface": "GD",
+    "type": "acronym_or_identifier",
+    "total_count": 860,
+    "question_count": 9,
+    "context_count": 693,
+    "answer_count": 158,
+    "exact_weight": 1.5
+  },
+  "đt": {
+    "surface": "ĐT",
+    "type": "acronym_or_identifier",
+    "total_count": 859,
+    "question_count": 8,
+    "context_count": 693,
+    "answer_count": 158,
+    "exact_weight": 1.5
+  },
+  "toefl": {
+    "surface": "TOEFL",
+    "type": "acronym_or_identifier",
+    "total_count": 852,
+    "question_count": 18,
+    "context_count": 742,
+    "answer_count": 92,
+    "exact_weight": 1.5
+  },
+  "vnu-ept": {
+    "surface": "VNU-EPT",
+    "type": "acronym_or_identifier",
+    "total_count": 851,
+    "question_count": 17,
+    "context_count": 742,
+    "answer_count": 92,
+    "exact_weight": 1.5
+  },
+  "đkhp": {
+    "surface": "ĐKHP",
+    "type": "acronym_or_identifier",
+    "total_count": 811,
+    "question_count": 3,
+    "context_count": 752,
+    "answer_count": 56,
+    "exact_weight": 1.5
+  },
+  "bđh": {
+    "surface": "BĐH",
+    "type": "acronym_or_identifier",
+    "total_count": 809,
+    "question_count": 23,
+    "context_count": 654,
+    "answer_count": 132,
+    "exact_weight": 1.5
+  },
+  "eng01": {
+    "surface": "ENG01",
+    "type": "alphanumeric_code",
+    "total_count": 768,
+    "question_count": 5,
+    "context_count": 680,
+    "answer_count": 83,
+    "exact_weight": 1.5
+  },
+  "đtbc": {
+    "surface": "ĐTBC",
+    "type": "acronym_or_identifier",
+    "total_count": 754,
+    "question_count": 24,
+    "context_count": 628,
+    "answer_count": 102,
+    "exact_weight": 1.5
+  },
+  "hphk": {
+    "surface": "HPHK",
+    "type": "acronym_or_identifier",
+    "total_count": 676,
+    "question_count": 2,
+    "context_count": 648,
+    "answer_count": 26,
+    "exact_weight": 1.5
+  },
+  "đtbctl": {
+    "surface": "ĐTBCTL",
+    "type": "acronym_or_identifier",
+    "total_count": 637,
+    "question_count": 19,
+    "context_count": 541,
+    "answer_count": 77,
+    "exact_weight": 1.5
+  },
+  "tchp": {
+    "surface": "TCHP",
+    "type": "acronym_or_identifier",
+    "total_count": 631,
+    "question_count": 8,
+    "context_count": 594,
+    "answer_count": 29,
+    "exact_weight": 1.5
+  },
+  "ctc": {
+    "surface": "CTC",
+    "type": "acronym_or_identifier",
+    "total_count": 613,
+    "question_count": 19,
+    "context_count": 462,
+    "answer_count": 71,
+    "exact_weight": 1.5
+  },
+  "xa": {
+    "surface": "XA",
+    "type": "acronym_or_identifier",
+    "total_count": 571,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "đvql": {
+    "surface": "ĐVQL",
+    "type": "acronym_or_identifier",
+    "total_count": 563,
+    "question_count": 34,
+    "context_count": 404,
+    "answer_count": 125,
+    "exact_weight": 1.5
+  },
+  "thi-m03": {
+    "surface": "THI-M03",
+    "type": "acronym_or_identifier",
+    "total_count": 546,
+    "question_count": 0,
+    "context_count": 528,
+    "answer_count": 18,
+    "exact_weight": 1.5
+  },
+  "m03": {
+    "surface": "M03",
+    "type": "alphanumeric_code",
+    "total_count": 546,
+    "question_count": 0,
+    "context_count": 528,
+    "answer_count": 18,
+    "exact_weight": 1.5
+  },
+  "eng02": {
+    "surface": "ENG02",
+    "type": "alphanumeric_code",
+    "total_count": 539,
+    "question_count": 5,
+    "context_count": 474,
+    "answer_count": 60,
+    "exact_weight": 1.5
+  },
+  "cvht": {
+    "surface": "CVHT",
+    "type": "acronym_or_identifier",
+    "total_count": 535,
+    "question_count": 46,
+    "context_count": 390,
+    "answer_count": 99,
+    "exact_weight": 1.5
+  },
+  "đtđh/vpđb": {
+    "surface": "ĐTĐH/VPĐB",
+    "type": "acronym_or_identifier",
+    "total_count": 513,
+    "question_count": 12,
+    "context_count": 446,
+    "answer_count": 55,
+    "exact_weight": 1.5
+  },
+  "qui": {
+    "surface": "QUI",
+    "type": "acronym_or_identifier",
+    "total_count": 510,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "nckh": {
+    "surface": "NCKH",
+    "type": "acronym_or_identifier",
+    "total_count": 491,
+    "question_count": 11,
+    "context_count": 424,
+    "answer_count": 56,
+    "exact_weight": 1.5
+  },
+  "pđtđh": {
+    "surface": "PĐTĐH",
+    "type": "acronym_or_identifier",
+    "total_count": 478,
+    "question_count": 11,
+    "context_count": 397,
+    "answer_count": 70,
+    "exact_weight": 1.5
+  },
+  "cao": {
+    "surface": "CAO",
+    "type": "acronym_or_identifier",
+    "total_count": 462,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "jlpt": {
+    "surface": "JLPT",
+    "type": "acronym_or_identifier",
+    "total_count": 455,
+    "question_count": 10,
+    "context_count": 380,
+    "answer_count": 65,
+    "exact_weight": 1.5
+  },
+  "pđtsđh-khcn": {
+    "surface": "PĐTSĐH-KHCN",
+    "type": "acronym_or_identifier",
+    "total_count": 452,
+    "question_count": 10,
+    "context_count": 382,
+    "answer_count": 60,
+    "exact_weight": 1.5
+  },
+  "đtsđh": {
+    "surface": "ĐTSĐH",
+    "type": "acronym_or_identifier",
+    "total_count": 447,
+    "question_count": 11,
+    "context_count": 356,
+    "answer_count": 80,
+    "exact_weight": 1.5
+  },
+  "nncm": {
+    "surface": "NNCM",
+    "type": "acronym_or_identifier",
+    "total_count": 429,
+    "question_count": 56,
+    "context_count": 239,
+    "answer_count": 60,
+    "exact_weight": 1.5
+  },
+  "eng03": {
+    "surface": "ENG03",
+    "type": "alphanumeric_code",
+    "total_count": 427,
+    "question_count": 3,
+    "context_count": 375,
+    "answer_count": 49,
+    "exact_weight": 1.5
+  },
+  "tchphl": {
+    "surface": "TCHPHL",
+    "type": "acronym_or_identifier",
+    "total_count": 408,
+    "question_count": 3,
+    "context_count": 362,
+    "answer_count": 43,
+    "exact_weight": 1.5
+  },
+  "tchpct": {
+    "surface": "TCHPCT",
+    "type": "acronym_or_identifier",
+    "total_count": 405,
+    "question_count": 3,
+    "context_count": 362,
+    "answer_count": 40,
+    "exact_weight": 1.5
+  },
+  "ket": {
+    "surface": "KET",
+    "type": "acronym_or_identifier",
+    "total_count": 393,
+    "question_count": 1,
+    "context_count": 339,
+    "answer_count": 53,
+    "exact_weight": 1.5
+  },
+  "đtbtl": {
+    "surface": "ĐTBTL",
+    "type": "acronym_or_identifier",
+    "total_count": 379,
+    "question_count": 6,
+    "context_count": 305,
+    "answer_count": 68,
+    "exact_weight": 1.5
+  },
+  "hptcct": {
+    "surface": "HPTCCT",
+    "type": "acronym_or_identifier",
+    "total_count": 354,
+    "question_count": 3,
+    "context_count": 308,
+    "answer_count": 43,
+    "exact_weight": 1.5
+  },
+  "hptchl": {
+    "surface": "HPTCHL",
+    "type": "acronym_or_identifier",
+    "total_count": 352,
+    "question_count": 3,
+    "context_count": 308,
+    "answer_count": 41,
+    "exact_weight": 1.5
+  },
+  "csđt": {
+    "surface": "CSĐT",
+    "type": "acronym_or_identifier",
+    "total_count": 350,
+    "question_count": 10,
+    "context_count": 296,
+    "answer_count": 44,
+    "exact_weight": 1.5
+  },
+  "tchphm": {
+    "surface": "TCHPHM",
+    "type": "acronym_or_identifier",
+    "total_count": 347,
+    "question_count": 3,
+    "context_count": 308,
+    "answer_count": 36,
+    "exact_weight": 1.5
+  },
+  "thi-m08": {
+    "surface": "THI-M08",
+    "type": "acronym_or_identifier",
+    "total_count": 336,
+    "question_count": 0,
+    "context_count": 322,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "m08": {
+    "surface": "M08",
+    "type": "alphanumeric_code",
+    "total_count": 336,
+    "question_count": 0,
+    "context_count": 322,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "cntt": {
+    "surface": "CNTT",
+    "type": "acronym_or_identifier",
+    "total_count": 333,
+    "question_count": 25,
+    "context_count": 213,
+    "answer_count": 95,
+    "exact_weight": 1.5
+  },
+  "đhnn": {
+    "surface": "ĐHNN",
+    "type": "acronym_or_identifier",
+    "total_count": 308,
+    "question_count": 8,
+    "context_count": 260,
+    "answer_count": 40,
+    "exact_weight": 1.5
+  },
+  "nat-test": {
+    "surface": "NAT-TEST",
+    "type": "acronym_or_identifier",
+    "total_count": 304,
+    "question_count": 8,
+    "context_count": 250,
+    "answer_count": 46,
+    "exact_weight": 1.5
+  },
+  "hptchm": {
+    "surface": "HPTCHM",
+    "type": "acronym_or_identifier",
+    "total_count": 293,
+    "question_count": 3,
+    "context_count": 254,
+    "answer_count": 36,
+    "exact_weight": 1.5
+  },
+  "gv": {
+    "surface": "GV",
+    "type": "acronym_or_identifier",
+    "total_count": 263,
+    "question_count": 5,
+    "context_count": 241,
+    "answer_count": 17,
+    "exact_weight": 1.5
+  },
+  "tglt": {
+    "surface": "TGLT",
+    "type": "acronym_or_identifier",
+    "total_count": 251,
+    "question_count": 30,
+    "context_count": 152,
+    "answer_count": 42,
+    "exact_weight": 1.5
+  },
+  "iii": {
+    "surface": "III",
+    "type": "acronym_or_identifier",
+    "total_count": 247,
+    "question_count": 17,
+    "context_count": 168,
+    "answer_count": 35,
+    "exact_weight": 1.5
+  },
+  "cb-vc": {
+    "surface": "CB-VC",
+    "type": "acronym_or_identifier",
+    "total_count": 241,
+    "question_count": 11,
+    "context_count": 184,
+    "answer_count": 46,
+    "exact_weight": 1.5
+  },
+  "thi-m11": {
+    "surface": "THI-M11",
+    "type": "acronym_or_identifier",
+    "total_count": 223,
+    "question_count": 0,
+    "context_count": 207,
+    "answer_count": 16,
+    "exact_weight": 1.5
+  },
+  "m11": {
+    "surface": "M11",
+    "type": "alphanumeric_code",
+    "total_count": 223,
+    "question_count": 0,
+    "context_count": 207,
+    "answer_count": 16,
+    "exact_weight": 1.5
+  },
+  "stctl": {
+    "surface": "STCTL",
+    "type": "acronym_or_identifier",
+    "total_count": 219,
+    "question_count": 3,
+    "context_count": 195,
+    "answer_count": 21,
+    "exact_weight": 1.5
+  },
+  "ii": {
+    "surface": "II",
+    "type": "acronym_or_identifier",
+    "total_count": 217,
+    "question_count": 29,
+    "context_count": 114,
+    "answer_count": 42,
+    "exact_weight": 1.5
+  },
+  "hpgh": {
+    "surface": "HPGH",
+    "type": "acronym_or_identifier",
+    "total_count": 213,
+    "question_count": 6,
+    "context_count": 170,
+    "answer_count": 37,
+    "exact_weight": 1.5
+  },
+  "pttpc-đbcl": {
+    "surface": "PTTPC-ĐBCL",
+    "type": "acronym_or_identifier",
+    "total_count": 205,
+    "question_count": 10,
+    "context_count": 166,
+    "answer_count": 29,
+    "exact_weight": 1.5
+  },
+  "hcm": {
+    "surface": "HCM",
+    "type": "acronym_or_identifier",
+    "total_count": 199,
+    "question_count": 7,
+    "context_count": 143,
+    "answer_count": 49,
+    "exact_weight": 1.5
+  },
+  "hphkc": {
+    "surface": "HPHKC",
+    "type": "acronym_or_identifier",
+    "total_count": 189,
+    "question_count": 1,
+    "context_count": 162,
+    "answer_count": 26,
+    "exact_weight": 1.5
+  },
+  "eng04": {
+    "surface": "ENG04",
+    "type": "alphanumeric_code",
+    "total_count": 184,
+    "question_count": 2,
+    "context_count": 157,
+    "answer_count": 25,
+    "exact_weight": 1.5
+  },
+  "bgh": {
+    "surface": "BGH",
+    "type": "acronym_or_identifier",
+    "total_count": 181,
+    "question_count": 2,
+    "context_count": 155,
+    "answer_count": 24,
+    "exact_weight": 1.5
+  },
+  "thi-m06": {
+    "surface": "THI-M06",
+    "type": "acronym_or_identifier",
+    "total_count": 179,
+    "question_count": 0,
+    "context_count": 175,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "m06": {
+    "surface": "M06",
+    "type": "alphanumeric_code",
+    "total_count": 179,
+    "question_count": 0,
+    "context_count": 175,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "eng05": {
+    "surface": "ENG05",
+    "type": "alphanumeric_code",
+    "total_count": 178,
+    "question_count": 1,
+    "context_count": 157,
+    "answer_count": 20,
+    "exact_weight": 1.5
+  },
+  "ptchc": {
+    "surface": "PTCHC",
+    "type": "acronym_or_identifier",
+    "total_count": 172,
+    "question_count": 5,
+    "context_count": 147,
+    "answer_count": 20,
+    "exact_weight": 1.5
+  },
+  "gvmh/tgmh": {
+    "surface": "GVMH/TGMH",
+    "type": "acronym_or_identifier",
+    "total_count": 163,
+    "question_count": 4,
+    "context_count": 140,
+    "answer_count": 19,
+    "exact_weight": 1.5
+  },
+  "thi-m05": {
+    "surface": "THI-M05",
+    "type": "acronym_or_identifier",
+    "total_count": 156,
+    "question_count": 0,
+    "context_count": 148,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "m05": {
+    "surface": "M05",
+    "type": "alphanumeric_code",
+    "total_count": 156,
+    "question_count": 0,
+    "context_count": 148,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "thi-m01": {
+    "surface": "THI-M01",
+    "type": "acronym_or_identifier",
+    "total_count": 154,
+    "question_count": 0,
+    "context_count": 148,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "thi-m02": {
+    "surface": "THI-M02",
+    "type": "acronym_or_identifier",
+    "total_count": 154,
+    "question_count": 0,
+    "context_count": 148,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "m01": {
+    "surface": "M01",
+    "type": "alphanumeric_code",
+    "total_count": 154,
+    "question_count": 0,
+    "context_count": 148,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "m02": {
+    "surface": "M02",
+    "type": "alphanumeric_code",
+    "total_count": 154,
+    "question_count": 0,
+    "context_count": 148,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "uit": {
+    "surface": "UIT",
+    "type": "acronym_or_identifier",
+    "total_count": 153,
+    "question_count": 68,
+    "context_count": 41,
+    "answer_count": 44,
+    "exact_weight": 1.5
+  },
+  "tp.hcm": {
+    "surface": "TP.HCM",
+    "type": "acronym_or_identifier",
+    "total_count": 143,
+    "question_count": 0,
+    "context_count": 127,
+    "answer_count": 16,
+    "exact_weight": 1.5
+  },
+  "dl": {
+    "surface": "DL",
+    "type": "acronym_or_identifier",
+    "total_count": 136,
+    "question_count": 9,
+    "context_count": 92,
+    "answer_count": 35,
+    "exact_weight": 1.5
+  },
+  "delf": {
+    "surface": "DELF",
+    "type": "acronym_or_identifier",
+    "total_count": 130,
+    "question_count": 0,
+    "context_count": 118,
+    "answer_count": 12,
+    "exact_weight": 1.5
+  },
+  "tcf": {
+    "surface": "TCF",
+    "type": "acronym_or_identifier",
+    "total_count": 130,
+    "question_count": 0,
+    "context_count": 118,
+    "answer_count": 12,
+    "exact_weight": 1.5
+  },
+  "thi-m09": {
+    "surface": "THI-M09",
+    "type": "acronym_or_identifier",
+    "total_count": 130,
+    "question_count": 0,
+    "context_count": 126,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "m09": {
+    "surface": "M09",
+    "type": "alphanumeric_code",
+    "total_count": 130,
+    "question_count": 0,
+    "context_count": 126,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "tcth": {
+    "surface": "TCTH",
+    "type": "acronym_or_identifier",
+    "total_count": 119,
+    "question_count": 1,
+    "context_count": 108,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "jan01": {
+    "surface": "JAN01",
+    "type": "alphanumeric_code",
+    "total_count": 114,
+    "question_count": 0,
+    "context_count": 80,
+    "answer_count": 34,
+    "exact_weight": 1.5
+  },
+  "tgth": {
+    "surface": "TGTH",
+    "type": "acronym_or_identifier",
+    "total_count": 113,
+    "question_count": 5,
+    "context_count": 98,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "bl": {
+    "surface": "BL",
+    "type": "acronym_or_identifier",
+    "total_count": 113,
+    "question_count": 3,
+    "context_count": 100,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "pgs": {
+    "surface": "PGS",
+    "type": "acronym_or_identifier",
+    "total_count": 102,
+    "question_count": 4,
+    "context_count": 76,
+    "answer_count": 22,
+    "exact_weight": 1.5
+  },
+  "gs": {
+    "surface": "GS",
+    "type": "acronym_or_identifier",
+    "total_count": 100,
+    "question_count": 3,
+    "context_count": 76,
+    "answer_count": 21,
+    "exact_weight": 1.5
+  },
+  "ttnn": {
+    "surface": "TTNN",
+    "type": "acronym_or_identifier",
+    "total_count": 94,
+    "question_count": 2,
+    "context_count": 88,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "viii": {
+    "surface": "VIII",
+    "type": "acronym_or_identifier",
+    "total_count": 94,
+    "question_count": 0,
+    "context_count": 79,
+    "answer_count": 15,
+    "exact_weight": 1.5
+  },
+  "ix": {
+    "surface": "IX",
+    "type": "acronym_or_identifier",
+    "total_count": 94,
+    "question_count": 0,
+    "context_count": 79,
+    "answer_count": 15,
+    "exact_weight": 1.5
+  },
+  "jan02": {
+    "surface": "JAN02",
+    "type": "alphanumeric_code",
+    "total_count": 84,
+    "question_count": 2,
+    "context_count": 68,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "ttpc-đbcl": {
+    "surface": "TTPC-ĐBCL",
+    "type": "acronym_or_identifier",
+    "total_count": 82,
+    "question_count": 2,
+    "context_count": 66,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "qđ-đhqg": {
+    "surface": "QĐ-ĐHQG",
+    "type": "acronym_or_identifier",
+    "total_count": 80,
+    "question_count": 1,
+    "context_count": 48,
+    "answer_count": 31,
+    "exact_weight": 1.5
+  },
+  "622/qđ-đhqg": {
+    "surface": "622/QĐ-ĐHQG",
+    "type": "document_code",
+    "total_count": 80,
+    "question_count": 1,
+    "context_count": 48,
+    "answer_count": 31,
+    "exact_weight": 1.25
+  },
+  "iv": {
+    "surface": "IV",
+    "type": "acronym_or_identifier",
+    "total_count": 79,
+    "question_count": 0,
+    "context_count": 71,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "chung": {
+    "surface": "CHUNG",
+    "type": "acronym_or_identifier",
+    "total_count": 78,
+    "question_count": 0,
+    "context_count": 39,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "thi": {
+    "surface": "THI",
+    "type": "acronym_or_identifier",
+    "total_count": 76,
+    "question_count": 0,
+    "context_count": 76,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "nxb": {
+    "surface": "NXB",
+    "type": "acronym_or_identifier",
+    "total_count": 73,
+    "question_count": 3,
+    "context_count": 55,
+    "answer_count": 15,
+    "exact_weight": 1.5
+  },
+  "khđt": {
+    "surface": "KHĐT",
+    "type": "acronym_or_identifier",
+    "total_count": 71,
+    "question_count": 5,
+    "context_count": 52,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "jan03": {
+    "surface": "JAN03",
+    "type": "alphanumeric_code",
+    "total_count": 70,
+    "question_count": 2,
+    "context_count": 54,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "ttpc": {
+    "surface": "TTPC",
+    "type": "acronym_or_identifier",
+    "total_count": 68,
+    "question_count": 4,
+    "context_count": 56,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "đbcl": {
+    "surface": "ĐBCL",
+    "type": "acronym_or_identifier",
+    "total_count": 68,
+    "question_count": 4,
+    "context_count": 56,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "mssv": {
+    "surface": "MSSV",
+    "type": "acronym_or_identifier",
+    "total_count": 68,
+    "question_count": 2,
+    "context_count": 56,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "cb": {
+    "surface": "CB",
+    "type": "acronym_or_identifier",
+    "total_count": 64,
+    "question_count": 0,
+    "context_count": 56,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "tv": {
+    "surface": "TV",
+    "type": "acronym_or_identifier",
+    "total_count": 61,
+    "question_count": 1,
+    "context_count": 55,
+    "answer_count": 5,
+    "exact_weight": 1.5
+  },
+  "asean": {
+    "surface": "ASEAN",
+    "type": "acronym_or_identifier",
+    "total_count": 61,
+    "question_count": 0,
+    "context_count": 57,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "spch3723": {
+    "surface": "SPCH3723",
+    "type": "alphanumeric_code",
+    "total_count": 60,
+    "question_count": 1,
+    "context_count": 44,
+    "answer_count": 15,
+    "exact_weight": 1.5
+  },
+  "qđ-btttt": {
+    "surface": "QĐ-BTTTT",
+    "type": "acronym_or_identifier",
+    "total_count": 60,
+    "question_count": 1,
+    "context_count": 42,
+    "answer_count": 17,
+    "exact_weight": 1.5
+  },
+  "874/qđ-btttt": {
+    "surface": "874/QĐ-BTTTT",
+    "type": "document_code",
+    "total_count": 60,
+    "question_count": 1,
+    "context_count": 42,
+    "answer_count": 17,
+    "exact_weight": 1.25
+  },
+  "thi-m10": {
+    "surface": "THI-M10",
+    "type": "acronym_or_identifier",
+    "total_count": 60,
+    "question_count": 0,
+    "context_count": 58,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "m10": {
+    "surface": "M10",
+    "type": "alphanumeric_code",
+    "total_count": 60,
+    "question_count": 0,
+    "context_count": 58,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "tc": {
+    "surface": "TC",
+    "type": "acronym_or_identifier",
+    "total_count": 60,
+    "question_count": 0,
+    "context_count": 54,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "6/2021": {
+    "surface": "6/2021",
+    "type": "document_code",
+    "total_count": 60,
+    "question_count": 0,
+    "context_count": 42,
+    "answer_count": 18,
+    "exact_weight": 1.25
+  },
+  "nam": {
+    "surface": "NAM",
+    "type": "acronym_or_identifier",
+    "total_count": 59,
+    "question_count": 1,
+    "context_count": 49,
+    "answer_count": 9,
+    "exact_weight": 1.5
+  },
+  "xi": {
+    "surface": "XI",
+    "type": "acronym_or_identifier",
+    "total_count": 58,
+    "question_count": 0,
+    "context_count": 52,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "engl1113": {
+    "surface": "ENGL1113",
+    "type": "alphanumeric_code",
+    "total_count": 58,
+    "question_count": 0,
+    "context_count": 44,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "engl1213": {
+    "surface": "ENGL1213",
+    "type": "alphanumeric_code",
+    "total_count": 58,
+    "question_count": 0,
+    "context_count": 44,
+    "answer_count": 14,
+    "exact_weight": 1.5
+  },
+  "eng007": {
+    "surface": "ENG007",
+    "type": "alphanumeric_code",
+    "total_count": 57,
+    "question_count": 2,
+    "context_count": 44,
+    "answer_count": 11,
+    "exact_weight": 1.5
+  },
+  "eng06": {
+    "surface": "ENG06",
+    "type": "alphanumeric_code",
+    "total_count": 57,
+    "question_count": 1,
+    "context_count": 44,
+    "answer_count": 12,
+    "exact_weight": 1.5
+  },
+  "xlhv": {
+    "surface": "XLHV",
+    "type": "acronym_or_identifier",
+    "total_count": 56,
+    "question_count": 0,
+    "context_count": 54,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "nt": {
+    "surface": "NT",
+    "type": "acronym_or_identifier",
+    "total_count": 55,
+    "question_count": 2,
+    "context_count": 46,
+    "answer_count": 7,
+    "exact_weight": 1.5
+  },
+  "tltk": {
+    "surface": "TLTK",
+    "type": "acronym_or_identifier",
+    "total_count": 53,
+    "question_count": 5,
+    "context_count": 38,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "mou": {
+    "surface": "MOU",
+    "type": "acronym_or_identifier",
+    "total_count": 53,
+    "question_count": 0,
+    "context_count": 43,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "it": {
+    "surface": "IT",
+    "type": "acronym_or_identifier",
+    "total_count": 50,
+    "question_count": 1,
+    "context_count": 46,
+    "answer_count": 3,
+    "exact_weight": 1.5
+  },
+  "ce": {
+    "surface": "CE",
+    "type": "acronym_or_identifier",
+    "total_count": 50,
+    "question_count": 1,
+    "context_count": 46,
+    "answer_count": 3,
+    "exact_weight": 1.5
+  },
+  "se": {
+    "surface": "SE",
+    "type": "acronym_or_identifier",
+    "total_count": 50,
+    "question_count": 1,
+    "context_count": 46,
+    "answer_count": 3,
+    "exact_weight": 1.5
+  },
+  "me": {
+    "surface": "ME",
+    "type": "acronym_or_identifier",
+    "total_count": 50,
+    "question_count": 0,
+    "context_count": 46,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "ph": {
+    "surface": "PH",
+    "type": "acronym_or_identifier",
+    "total_count": 50,
+    "question_count": 0,
+    "context_count": 46,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "30/11": {
+    "surface": "30/11",
+    "type": "document_code",
+    "total_count": 50,
+    "question_count": 0,
+    "context_count": 46,
+    "answer_count": 4,
+    "exact_weight": 1.25
+  },
+  "pe": {
+    "surface": "PE",
+    "type": "acronym_or_identifier",
+    "total_count": 49,
+    "question_count": 2,
+    "context_count": 46,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "shd": {
+    "surface": "SHD",
+    "type": "acronym_or_identifier",
+    "total_count": 48,
+    "question_count": 4,
+    "context_count": 38,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "gt": {
+    "surface": "GT",
+    "type": "acronym_or_identifier",
+    "total_count": 48,
+    "question_count": 3,
+    "context_count": 38,
+    "answer_count": 7,
+    "exact_weight": 1.5
+  },
+  "ma": {
+    "surface": "MA",
+    "type": "acronym_or_identifier",
+    "total_count": 48,
+    "question_count": 1,
+    "context_count": 46,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "is": {
+    "surface": "IS",
+    "type": "acronym_or_identifier",
+    "total_count": 48,
+    "question_count": 1,
+    "context_count": 46,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "ss": {
+    "surface": "SS",
+    "type": "acronym_or_identifier",
+    "total_count": 48,
+    "question_count": 0,
+    "context_count": 46,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "cs": {
+    "surface": "CS",
+    "type": "acronym_or_identifier",
+    "total_count": 48,
+    "question_count": 0,
+    "context_count": 46,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "en": {
+    "surface": "EN",
+    "type": "acronym_or_identifier",
+    "total_count": 47,
+    "question_count": 0,
+    "context_count": 46,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "đmct": {
+    "surface": "ĐMCT",
+    "type": "acronym_or_identifier",
+    "total_count": 46,
+    "question_count": 1,
+    "context_count": 44,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "it001": {
+    "surface": "IT001",
+    "type": "alphanumeric_code",
+    "total_count": 46,
+    "question_count": 0,
+    "context_count": 46,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "thpt": {
+    "surface": "THPT",
+    "type": "acronym_or_identifier",
+    "total_count": 45,
+    "question_count": 1,
+    "context_count": 38,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "cefr": {
+    "surface": "CEFR",
+    "type": "acronym_or_identifier",
+    "total_count": 44,
+    "question_count": 2,
+    "context_count": 29,
+    "answer_count": 13,
+    "exact_weight": 1.5
+  },
+  "coi": {
+    "surface": "COI",
+    "type": "acronym_or_identifier",
+    "total_count": 44,
+    "question_count": 0,
+    "context_count": 44,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "vpđb": {
+    "surface": "VPĐB",
+    "type": "acronym_or_identifier",
+    "total_count": 42,
+    "question_count": 9,
+    "context_count": 15,
+    "answer_count": 13,
+    "exact_weight": 1.5
+  },
+  "gvhd": {
+    "surface": "GVHD",
+    "type": "acronym_or_identifier",
+    "total_count": 42,
+    "question_count": 3,
+    "context_count": 31,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "vi": {
+    "surface": "VI",
+    "type": "acronym_or_identifier",
+    "total_count": 41,
+    "question_count": 0,
+    "context_count": 33,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "qđ-đhcntt-đbcl": {
+    "surface": "QĐ-ĐHCNTT-ĐBCL",
+    "type": "acronym_or_identifier",
+    "total_count": 38,
+    "question_count": 0,
+    "context_count": 30,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "08/qđ-đhcntt-đbcl": {
+    "surface": "08/QĐ-ĐHCNTT-ĐBCL",
+    "type": "document_code",
+    "total_count": 38,
+    "question_count": 0,
+    "context_count": 30,
+    "answer_count": 8,
+    "exact_weight": 1.25
+  },
+  "vpctđb": {
+    "surface": "VPCTĐB",
+    "type": "acronym_or_identifier",
+    "total_count": 36,
+    "question_count": 0,
+    "context_count": 32,
+    "answer_count": 4,
+    "exact_weight": 1.5
+  },
+  "vii": {
+    "surface": "VII",
+    "type": "acronym_or_identifier",
+    "total_count": 35,
+    "question_count": 0,
+    "context_count": 27,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "cd-rom": {
+    "surface": "CD-ROM",
+    "type": "acronym_or_identifier",
+    "total_count": 34,
+    "question_count": 0,
+    "context_count": 24,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "dung": {
+    "surface": "DUNG",
+    "type": "acronym_or_identifier",
+    "total_count": 33,
+    "question_count": 0,
+    "context_count": 33,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "01/01": {
+    "surface": "01/01",
+    "type": "document_code",
+    "total_count": 31,
+    "question_count": 0,
+    "context_count": 24,
+    "answer_count": 7,
+    "exact_weight": 1.25
+  },
+  "31/12": {
+    "surface": "31/12",
+    "type": "document_code",
+    "total_count": 31,
+    "question_count": 0,
+    "context_count": 24,
+    "answer_count": 7,
+    "exact_weight": 1.25
+  },
+  "lt": {
+    "surface": "LT",
+    "type": "acronym_or_identifier",
+    "total_count": 24,
+    "question_count": 1,
+    "context_count": 18,
+    "answer_count": 5,
+    "exact_weight": 1.5
+  },
+  "đhqg.hcm": {
+    "surface": "ĐHQG.HCM",
+    "type": "acronym_or_identifier",
+    "total_count": 24,
+    "question_count": 0,
+    "context_count": 14,
+    "answer_count": 10,
+    "exact_weight": 1.5
+  },
+  "cv": {
+    "surface": "CV",
+    "type": "acronym_or_identifier",
+    "total_count": 24,
+    "question_count": 0,
+    "context_count": 21,
+    "answer_count": 3,
+    "exact_weight": 1.5
+  },
+  "qlđt": {
+    "surface": "QLĐT",
+    "type": "acronym_or_identifier",
+    "total_count": 23,
+    "question_count": 1,
+    "context_count": 21,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "ncv": {
+    "surface": "NCV",
+    "type": "acronym_or_identifier",
+    "total_count": 23,
+    "question_count": 0,
+    "context_count": 21,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "jan06": {
+    "surface": "JAN06",
+    "type": "alphanumeric_code",
+    "total_count": 22,
+    "question_count": 0,
+    "context_count": 16,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "jan07": {
+    "surface": "JAN07",
+    "type": "alphanumeric_code",
+    "total_count": 22,
+    "question_count": 0,
+    "context_count": 16,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "jan08": {
+    "surface": "JAN08",
+    "type": "alphanumeric_code",
+    "total_count": 22,
+    "question_count": 0,
+    "context_count": 16,
+    "answer_count": 6,
+    "exact_weight": 1.5
+  },
+  "khtc": {
+    "surface": "KHTC",
+    "type": "acronym_or_identifier",
+    "total_count": 21,
+    "question_count": 0,
+    "context_count": 21,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "tp": {
+    "surface": "TP",
+    "type": "acronym_or_identifier",
+    "total_count": 14,
+    "question_count": 0,
+    "context_count": 6,
+    "answer_count": 8,
+    "exact_weight": 1.5
+  },
+  "qđ-đhcntt": {
+    "surface": "QĐ-ĐHCNTT",
+    "type": "acronym_or_identifier",
+    "total_count": 8,
+    "question_count": 0,
+    "context_count": 8,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "546/qđ-đhcntt": {
+    "surface": "546/QĐ-ĐHCNTT",
+    "type": "document_code",
+    "total_count": 8,
+    "question_count": 0,
+    "context_count": 8,
+    "answer_count": 0,
+    "exact_weight": 1.25
+  },
+  "avdv": {
+    "surface": "AVDV",
+    "type": "acronym_or_identifier",
+    "total_count": 6,
+    "question_count": 3,
+    "context_count": 0,
+    "answer_count": 3,
+    "exact_weight": 1.5
+  },
+  "đhkh": {
+    "surface": "ĐHKH",
+    "type": "acronym_or_identifier",
+    "total_count": 4,
+    "question_count": 4,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "gdqp-an": {
+    "surface": "GDQP-AN",
+    "type": "acronym_or_identifier",
+    "total_count": 4,
+    "question_count": 3,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "tphcm": {
+    "surface": "TPHCM",
+    "type": "acronym_or_identifier",
+    "total_count": 4,
+    "question_count": 2,
+    "context_count": 0,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "httt": {
+    "surface": "HTTT",
+    "type": "acronym_or_identifier",
+    "total_count": 4,
+    "question_count": 2,
+    "context_count": 0,
+    "answer_count": 2,
+    "exact_weight": 1.5
+  },
+  "eng": {
+    "surface": "ENG",
+    "type": "acronym_or_identifier",
+    "total_count": 4,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 3,
+    "exact_weight": 1.5
+  },
+  "tb-đtđh": {
+    "surface": "TB-ĐTĐH",
+    "type": "acronym_or_identifier",
+    "total_count": 4,
+    "question_count": 0,
+    "context_count": 4,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "30/08": {
+    "surface": "30/08",
+    "type": "document_code",
+    "total_count": 4,
+    "question_count": 0,
+    "context_count": 4,
+    "answer_count": 0,
+    "exact_weight": 1.25
+  },
+  "02/tb-đtđh": {
+    "surface": "02/TB-ĐTĐH",
+    "type": "document_code",
+    "total_count": 4,
+    "question_count": 0,
+    "context_count": 4,
+    "answer_count": 0,
+    "exact_weight": 1.25
+  },
+  "6/2020": {
+    "surface": "6/2020",
+    "type": "document_code",
+    "total_count": 4,
+    "question_count": 0,
+    "context_count": 4,
+    "answer_count": 0,
+    "exact_weight": 1.25
+  },
+  "ta": {
+    "surface": "TA",
+    "type": "acronym_or_identifier",
+    "total_count": 3,
+    "question_count": 2,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "avsc": {
+    "surface": "AVSC",
+    "type": "acronym_or_identifier",
+    "total_count": 3,
+    "question_count": 2,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "av": {
+    "surface": "AV",
+    "type": "acronym_or_identifier",
+    "total_count": 3,
+    "question_count": 2,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "qpan": {
+    "surface": "QPAN",
+    "type": "acronym_or_identifier",
+    "total_count": 3,
+    "question_count": 2,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "cccd": {
+    "surface": "CCCD",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 2,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "đqvl": {
+    "surface": "ĐQVL",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "pđtsđh": {
+    "surface": "PĐTSĐH",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "csdl": {
+    "surface": "CSDL",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "gdtc": {
+    "surface": "GDTC",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "eng004": {
+    "surface": "ENG004",
+    "type": "alphanumeric_code",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "đtxx": {
+    "surface": "ĐTXX",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "pttc-đbcl": {
+    "surface": "PTTC-ĐBCL",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "it002": {
+    "surface": "IT002",
+    "type": "alphanumeric_code",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "pttt": {
+    "surface": "PTTT",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "ptkh": {
+    "surface": "PTKH",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "cnvn": {
+    "surface": "CNVN",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "đtdh": {
+    "surface": "ĐTDH",
+    "type": "acronym_or_identifier",
+    "total_count": 2,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "khmt": {
+    "surface": "KHMT",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "đgqg-hcm": {
+    "surface": "ĐGQG-HCM",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "cl": {
+    "surface": "CL",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "dhkt": {
+    "surface": "DHKT",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "oep": {
+    "surface": "OEP",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "dt": {
+    "surface": "DT",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "cnnb": {
+    "surface": "CNNB",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "tkb": {
+    "surface": "TKB",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "ktln": {
+    "surface": "KTLN",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "ctsv": {
+    "surface": "CTSV",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "đgqg": {
+    "surface": "ĐGQG",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "đrl": {
+    "surface": "ĐRL",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 1,
+    "context_count": 0,
+    "answer_count": 0,
+    "exact_weight": 1.5
+  },
+  "đhcnnt": {
+    "surface": "ĐHCNNT",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "tchpc": {
+    "surface": "TCHPC",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "thphkc": {
+    "surface": "THPHKC",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  },
+  "dvqlmh": {
+    "surface": "DVQLMH",
+    "type": "acronym_or_identifier",
+    "total_count": 1,
+    "question_count": 0,
+    "context_count": 0,
+    "answer_count": 1,
+    "exact_weight": 1.5
+  }
+}

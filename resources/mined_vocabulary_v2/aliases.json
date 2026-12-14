@@ -1,0 +1,858 @@
+{
+  "tgmh không": {
+    "canonical": "tgmh chưa",
+    "type": "domain_alias",
+    "confidence": 0.9862,
+    "support": 4,
+    "train_support": 3,
+    "val_support": 1
+  },
+  "số hiệu": {
+    "canonical": "số hiệu số",
+    "type": "domain_alias",
+    "confidence": 0.9693,
+    "support": 13,
+    "train_support": 10,
+    "val_support": 3
+  },
+  "môn ngoại ngữ": {
+    "canonical": "môn học ngoại ngữ",
+    "type": "domain_alias",
+    "confidence": 0.9643,
+    "support": 15,
+    "train_support": 14,
+    "val_support": 1
+  },
+  "bằng cấp": {
+    "canonical": "cấp bằng",
+    "type": "domain_alias",
+    "confidence": 0.9631,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "xét miễn môn ngoại ngữ": {
+    "canonical": "xét miễn môn học ngoại ngữ",
+    "type": "domain_alias",
+    "confidence": 0.9625,
+    "support": 7,
+    "train_support": 7,
+    "val_support": 0
+  },
+  "môn học cttn": {
+    "canonical": "môn cttn",
+    "type": "domain_alias",
+    "confidence": 0.9621,
+    "support": 6,
+    "train_support": 5,
+    "val_support": 1
+  },
+  "danh sách cán bộ giảng dạy miễn giảm": {
+    "canonical": "danh sâch cán bộ giảng dạy miễn giảm",
+    "type": "domain_alias",
+    "confidence": 0.962,
+    "support": 8,
+    "train_support": 7,
+    "val_support": 1
+  },
+  "lớp học ngoài giờ hành chính": {
+    "canonical": "lớp ngoài giờ hành chính",
+    "type": "domain_alias",
+    "confidence": 0.9592,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "xử lí": {
+    "canonical": "xử lý",
+    "type": "domain_alias",
+    "confidence": 0.958,
+    "support": 23,
+    "train_support": 18,
+    "val_support": 5
+  },
+  "lớp học ngoài giờ": {
+    "canonical": "lớp ngoài giờ",
+    "type": "domain_alias",
+    "confidence": 0.9558,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "phòng đtđh": {
+    "canonical": "phòng đtsđh",
+    "type": "domain_alias",
+    "confidence": 0.9554,
+    "support": 9,
+    "train_support": 9,
+    "val_support": 0
+  },
+  "giảng viên giảng dạy": {
+    "canonical": "giảng viên dạy",
+    "type": "domain_alias",
+    "confidence": 0.9546,
+    "support": 5,
+    "train_support": 5,
+    "val_support": 0
+  },
+  "mạng máy tính": {
+    "canonical": "máy tính mạng",
+    "type": "domain_alias",
+    "confidence": 0.9545,
+    "support": 9,
+    "train_support": 8,
+    "val_support": 1
+  },
+  "học liệu điện tử": {
+    "canonical": "điện tử học liệu",
+    "type": "domain_alias",
+    "confidence": 0.9538,
+    "support": 27,
+    "train_support": 24,
+    "val_support": 3
+  },
+  "phòng đtsđh": {
+    "canonical": "phòng đtđh",
+    "type": "domain_alias",
+    "confidence": 0.9531,
+    "support": 9,
+    "train_support": 9,
+    "val_support": 0
+  },
+  "miễn môn ngoại ngữ": {
+    "canonical": "miễn môn học ngoại ngữ",
+    "type": "domain_alias",
+    "confidence": 0.9528,
+    "support": 7,
+    "train_support": 7,
+    "val_support": 0
+  },
+  "ct clc chưa": {
+    "canonical": "ct clc không",
+    "type": "domain_alias",
+    "confidence": 0.9484,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "môn thuộc khối kiến thức": {
+    "canonical": "môn học thuộc khối kiến thức",
+    "type": "domain_alias",
+    "confidence": 0.9473,
+    "support": 9,
+    "train_support": 9,
+    "val_support": 0
+  },
+  "dhtt đhkh": {
+    "canonical": "dhtt dhkh",
+    "type": "domain_alias",
+    "confidence": 0.9473,
+    "support": 4,
+    "train_support": 3,
+    "val_support": 1
+  },
+  "sinh viên ct clc": {
+    "canonical": "học sinh viên ct clc",
+    "type": "domain_alias",
+    "confidence": 0.9465,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "clc chưa": {
+    "canonical": "clc không",
+    "type": "domain_alias",
+    "confidence": 0.9465,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "giảng dạy không": {
+    "canonical": "giảng dạy chưa",
+    "type": "domain_alias",
+    "confidence": 0.946,
+    "support": 5,
+    "train_support": 4,
+    "val_support": 1
+  },
+  "sv lớp môn học": {
+    "canonical": "sv lớp môn",
+    "type": "domain_alias",
+    "confidence": 0.9441,
+    "support": 6,
+    "train_support": 5,
+    "val_support": 1
+  },
+  "định hướng nhật bản": {
+    "canonical": "định hướng nhật",
+    "type": "domain_alias",
+    "confidence": 0.944,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "định hướng nhật": {
+    "canonical": "định hướng nhật bản",
+    "type": "domain_alias",
+    "confidence": 0.944,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "điền thông tin thời gian thi": {
+    "canonical": "điền thôgn tin thời gian thi",
+    "type": "domain_alias",
+    "confidence": 0.9434,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "cấp văn bằng": {
+    "canonical": "văn bằng cấp",
+    "type": "domain_alias",
+    "confidence": 0.9431,
+    "support": 6,
+    "train_support": 5,
+    "val_support": 1
+  },
+  "miễn học môn": {
+    "canonical": "miễn môn học",
+    "type": "domain_alias",
+    "confidence": 0.9428,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "dự án mở ngành đào tạo": {
+    "canonical": "đề án mở ngành đào tạo",
+    "type": "domain_alias",
+    "confidence": 0.9426,
+    "support": 5,
+    "train_support": 4,
+    "val_support": 1
+  },
+  "ứng dụng công nghệ thông tin vào": {
+    "canonical": "sử dụng công nghệ thông tin vào",
+    "type": "domain_alias",
+    "confidence": 0.9425,
+    "support": 7,
+    "train_support": 6,
+    "val_support": 1
+  },
+  "lí do": {
+    "canonical": "lý do",
+    "type": "domain_alias",
+    "confidence": 0.942,
+    "support": 7,
+    "train_support": 6,
+    "val_support": 1
+  },
+  "thông tin thời gian thi phòng": {
+    "canonical": "tin thời gian thi phòng",
+    "type": "domain_alias",
+    "confidence": 0.9419,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "trình độ đại học": {
+    "canonical": "đại học trình độ",
+    "type": "domain_alias",
+    "confidence": 0.9415,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "đào tạo trình độ đại học": {
+    "canonical": "đào tạo trình độ đại học trình độ",
+    "type": "domain_alias",
+    "confidence": 0.9413,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "cán bộ giảng dạy": {
+    "canonical": "cán bộ giảng",
+    "type": "domain_alias",
+    "confidence": 0.9403,
+    "support": 14,
+    "train_support": 12,
+    "val_support": 2
+  },
+  "đtđh": {
+    "canonical": "đtsđh",
+    "type": "domain_alias",
+    "confidence": 0.9402,
+    "support": 9,
+    "train_support": 9,
+    "val_support": 0
+  },
+  "mã môn môn": {
+    "canonical": "mã môn",
+    "type": "domain_alias",
+    "confidence": 0.9398,
+    "support": 9,
+    "train_support": 9,
+    "val_support": 0
+  },
+  "văn bằng cấp": {
+    "canonical": "cấp văn bằng",
+    "type": "domain_alias",
+    "confidence": 0.9398,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "xét miễn học môn": {
+    "canonical": "xét miễn môn học",
+    "type": "domain_alias",
+    "confidence": 0.9382,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "hồ sơ đề nghị chỉnh sửa văn bằng": {
+    "canonical": "đơn đề nghị chỉnh sửa văn bằng",
+    "type": "domain_alias",
+    "confidence": 0.9381,
+    "support": 7,
+    "train_support": 6,
+    "val_support": 1
+  },
+  "đtsđh": {
+    "canonical": "đtđh",
+    "type": "domain_alias",
+    "confidence": 0.938,
+    "support": 9,
+    "train_support": 9,
+    "val_support": 0
+  },
+  "danh sách cán bộ": {
+    "canonical": "danh sâch cán bộ",
+    "type": "domain_alias",
+    "confidence": 0.9379,
+    "support": 8,
+    "train_support": 7,
+    "val_support": 1
+  },
+  "thu hồi huỷ bỏ văn bằng chứng chỉ": {
+    "canonical": "thu hồi hủy bỏ văn bằng chứng chỉ",
+    "type": "domain_alias",
+    "confidence": 0.9375,
+    "support": 4,
+    "train_support": 3,
+    "val_support": 1
+  },
+  "giảng dạy môn học": {
+    "canonical": "giảng dạy môn",
+    "type": "domain_alias",
+    "confidence": 0.9374,
+    "support": 12,
+    "train_support": 10,
+    "val_support": 2
+  },
+  "đảm bảo": {
+    "canonical": "bảo đảm",
+    "type": "domain_alias",
+    "confidence": 0.937,
+    "support": 12,
+    "train_support": 11,
+    "val_support": 1
+  },
+  "lưu giữ hồ sơ đánh giá cập nhật": {
+    "canonical": "lưu trữ hồ sơ đánh giá cập nhật",
+    "type": "domain_alias",
+    "confidence": 0.9366,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "học môn tiếng": {
+    "canonical": "môn học tiếng",
+    "type": "domain_alias",
+    "confidence": 0.9364,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "đồ án tương đương đề thi": {
+    "canonical": "đồ án tương đương bài thi",
+    "type": "domain_alias",
+    "confidence": 0.936,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "miễn môn học": {
+    "canonical": "miễn học môn",
+    "type": "domain_alias",
+    "confidence": 0.9358,
+    "support": 7,
+    "train_support": 5,
+    "val_support": 2
+  },
+  "chuyển sang hình thức đào tạo": {
+    "canonical": "chuyển qua hình thức đào tạo",
+    "type": "domain_alias",
+    "confidence": 0.9358,
+    "support": 2,
+    "train_support": 2,
+    "val_support": 0
+  },
+  "hằng năm": {
+    "canonical": "hàng năm",
+    "type": "domain_alias",
+    "confidence": 0.9353,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "lưu giữ hồ sơ đánh giá": {
+    "canonical": "lưu trữ hồ sơ đánh giá",
+    "type": "domain_alias",
+    "confidence": 0.9339,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "đại học công nghệ thông tin điều": {
+    "canonical": "trường đại học công nghệ thông tin",
+    "type": "domain_alias",
+    "confidence": 0.9337,
+    "support": 5,
+    "train_support": 5,
+    "val_support": 0
+  },
+  "quyết định thu hồi hủy bỏ": {
+    "canonical": "quyết định thu hồi hủy",
+    "type": "domain_alias",
+    "confidence": 0.9335,
+    "support": 5,
+    "train_support": 3,
+    "val_support": 2
+  },
+  "quyết định thu hồi hủy": {
+    "canonical": "quyết định thu hồi hủy bỏ",
+    "type": "domain_alias",
+    "confidence": 0.9335,
+    "support": 5,
+    "train_support": 3,
+    "val_support": 2
+  },
+  "tiêu chuẩn giảng viên giảng dạy môn học": {
+    "canonical": "tiêu chuẩn giảng viên trợ giảng môn học",
+    "type": "domain_alias",
+    "confidence": 0.9328,
+    "support": 11,
+    "train_support": 11,
+    "val_support": 0
+  },
+  "giảng dạy thực hành": {
+    "canonical": "dạy thực hành",
+    "type": "domain_alias",
+    "confidence": 0.9324,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "miễn học môn tiếng": {
+    "canonical": "miễn môn học tiếng",
+    "type": "domain_alias",
+    "confidence": 0.9322,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "quyết định chỉnh sửa văn bằng chứng chỉ": {
+    "canonical": "chứng chỉ quyết định chỉnh sửa văn bằng",
+    "type": "domain_alias",
+    "confidence": 0.9321,
+    "support": 5,
+    "train_support": 5,
+    "val_support": 0
+  },
+  "chuyển chương trình đào tạo": {
+    "canonical": "chuyển đổi chương trình đào tạo",
+    "type": "domain_alias",
+    "confidence": 0.9319,
+    "support": 4,
+    "train_support": 2,
+    "val_support": 2
+  },
+  "nhật": {
+    "canonical": "nhật bản",
+    "type": "domain_alias",
+    "confidence": 0.9317,
+    "support": 20,
+    "train_support": 19,
+    "val_support": 1
+  },
+  "hủy": {
+    "canonical": "hoặc hủy",
+    "type": "domain_alias",
+    "confidence": 0.9307,
+    "support": 5,
+    "train_support": 4,
+    "val_support": 1
+  },
+  "sinh viên học cùng lúc": {
+    "canonical": "học sinh viên học cùng lúc",
+    "type": "domain_alias",
+    "confidence": 0.9306,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "chuyển đổi giữa phương thức dạy": {
+    "canonical": "chuyển đổi giữa phương thức dạy học",
+    "type": "domain_alias",
+    "confidence": 0.9304,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "xây dựng dự án mở": {
+    "canonical": "xây dựng đề án mở",
+    "type": "domain_alias",
+    "confidence": 0.9299,
+    "support": 5,
+    "train_support": 4,
+    "val_support": 1
+  },
+  "clc định hướng nhật": {
+    "canonical": "clc định hướng nhật bản",
+    "type": "domain_alias",
+    "confidence": 0.9294,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "clc định hướng nhật bản": {
+    "canonical": "clc định hướng nhật",
+    "type": "domain_alias",
+    "confidence": 0.9294,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "35 sinh viên": {
+    "canonical": "30 sinh viên",
+    "type": "domain_alias",
+    "confidence": 0.9293,
+    "support": 2,
+    "train_support": 2,
+    "val_support": 0
+  },
+  "túi bài thi": {
+    "canonical": "túi đề thi",
+    "type": "domain_alias",
+    "confidence": 0.9283,
+    "support": 5,
+    "train_support": 5,
+    "val_support": 0
+  },
+  "lưu trữ cấp phát thu hồi": {
+    "canonical": "lưu trữ cấp phát thu hồi hủy",
+    "type": "domain_alias",
+    "confidence": 0.9282,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "lưu trữ cấp phát thu hồi hủy": {
+    "canonical": "lưu trữ cấp phát thu hồi",
+    "type": "domain_alias",
+    "confidence": 0.9282,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "học kỳ hè": {
+    "canonical": "hè học",
+    "type": "domain_alias",
+    "confidence": 0.9281,
+    "support": 5,
+    "train_support": 3,
+    "val_support": 2
+  },
+  "thành phần nào": {
+    "canonical": "thành phần",
+    "type": "domain_alias",
+    "confidence": 0.928,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "chương trình đào tạo đặt biệt": {
+    "canonical": "chương trình đào tạo đặc biệt",
+    "type": "domain_alias",
+    "confidence": 0.9277,
+    "support": 2,
+    "train_support": 2,
+    "val_support": 0
+  },
+  "lớp môn học": {
+    "canonical": "lớp môn",
+    "type": "domain_alias",
+    "confidence": 0.9276,
+    "support": 6,
+    "train_support": 5,
+    "val_support": 1
+  },
+  "sinh viên học cùng": {
+    "canonical": "học sinh viên học cùng",
+    "type": "domain_alias",
+    "confidence": 0.9274,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "trường đại học công nghệ thông tin": {
+    "canonical": "đại học công nghệ thông tin thuộc",
+    "type": "domain_alias",
+    "confidence": 0.9272,
+    "support": 5,
+    "train_support": 4,
+    "val_support": 1
+  },
+  "số tín chỉ tối thiểu tối đa": {
+    "canonical": "số tín chỉ tối thiểu tối đa số",
+    "type": "domain_alias",
+    "confidence": 0.9272,
+    "support": 3,
+    "train_support": 2,
+    "val_support": 1
+  },
+  "ứng dụng công nghệ thông tin": {
+    "canonical": "sử dụng công nghệ thông tin",
+    "type": "domain_alias",
+    "confidence": 0.9268,
+    "support": 16,
+    "train_support": 13,
+    "val_support": 3
+  },
+  "ctc cttn": {
+    "canonical": "cttn cttt",
+    "type": "domain_alias",
+    "confidence": 0.9267,
+    "support": 5,
+    "train_support": 5,
+    "val_support": 0
+  },
+  "danh sách yêu cầu phúc khảo bài": {
+    "canonical": "danh sách yêu cầu phúc khảo trên",
+    "type": "domain_alias",
+    "confidence": 0.9267,
+    "support": 4,
+    "train_support": 2,
+    "val_support": 2
+  },
+  "pđtsđh": {
+    "canonical": "pđtđh",
+    "type": "domain_alias",
+    "confidence": 0.9256,
+    "support": 8,
+    "train_support": 7,
+    "val_support": 1
+  },
+  "cung cấp học liệu điện tử": {
+    "canonical": "học liệu điện tử cung cấp",
+    "type": "domain_alias",
+    "confidence": 0.9255,
+    "support": 5,
+    "train_support": 3,
+    "val_support": 2
+  },
+  "sử dụng phôi": {
+    "canonical": "dùng phôi",
+    "type": "domain_alias",
+    "confidence": 0.9255,
+    "support": 4,
+    "train_support": 3,
+    "val_support": 1
+  },
+  "số hiệu số": {
+    "canonical": "số hiệu",
+    "type": "domain_alias",
+    "confidence": 0.9254,
+    "support": 2,
+    "train_support": 1,
+    "val_support": 1
+  },
+  "làm khóa luận tốt nghiệp": {
+    "canonical": "khóa luận tốt nghiệp hoặc",
+    "type": "domain_alias",
+    "confidence": 0.9249,
+    "support": 6,
+    "train_support": 5,
+    "val_support": 1
+  },
+  "trình tự xây dựng dự án mở": {
+    "canonical": "trình tự xây dựng đề án mở",
+    "type": "domain_alias",
+    "confidence": 0.9248,
+    "support": 5,
+    "train_support": 4,
+    "val_support": 1
+  },
+  "chuyển sang hình thức": {
+    "canonical": "chuyển qua hình thức",
+    "type": "domain_alias",
+    "confidence": 0.9248,
+    "support": 2,
+    "train_support": 2,
+    "val_support": 0
+  },
+  "học phương thức trực tuyến": {
+    "canonical": "dạy học phương thức trực tuyến",
+    "type": "domain_alias",
+    "confidence": 0.9239,
+    "support": 9,
+    "train_support": 8,
+    "val_support": 1
+  },
+  "dạy học phương thức trực tuyến": {
+    "canonical": "học phương thức trực tuyến",
+    "type": "domain_alias",
+    "confidence": 0.9239,
+    "support": 9,
+    "train_support": 8,
+    "val_support": 1
+  },
+  "thi môn trắc nghiệm": {
+    "canonical": "bài thi trắc nghiệm",
+    "type": "domain_alias",
+    "confidence": 0.9239,
+    "support": 6,
+    "train_support": 5,
+    "val_support": 1
+  },
+  "nhật bản": {
+    "canonical": "nhật",
+    "type": "domain_alias",
+    "confidence": 0.9239,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0
+  },
+  "dạy học ngoài giờ": {
+    "canonical": "học ngoài giờ",
+    "type": "domain_alias",
+    "confidence": 0.9231,
+    "support": 8,
+    "train_support": 8,
+    "val_support": 0
+  },
+  "pđtđh": {
+    "canonical": "pđtsđh",
+    "type": "domain_alias",
+    "confidence": 0.9231,
+    "support": 8,
+    "train_support": 6,
+    "val_support": 2
+  },
+  "cttn cttt": {
+    "canonical": "ctc cttn",
+    "type": "domain_alias",
+    "confidence": 0.9221,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "cấp bằng tốt nghiệp": {
+    "canonical": "bằng tốt nghiệp hoặc",
+    "type": "domain_alias",
+    "confidence": 0.922,
+    "support": 6,
+    "train_support": 5,
+    "val_support": 1
+  },
+  "kết quả phân công giảng dạy học kỳ": {
+    "canonical": "kết quả phân công giảng dạy",
+    "type": "domain_alias",
+    "confidence": 0.9219,
+    "support": 5,
+    "train_support": 5,
+    "val_support": 0
+  },
+  "chị em ruột": {
+    "canonical": "anh chị em ruột",
+    "type": "domain_alias",
+    "confidence": 0.9217,
+    "support": 2,
+    "train_support": 2,
+    "val_support": 0
+  },
+  "anh chị em ruột": {
+    "canonical": "chị em ruột",
+    "type": "domain_alias",
+    "confidence": 0.9217,
+    "support": 2,
+    "train_support": 2,
+    "val_support": 0
+  },
+  "xây dựng dự án mở ngành": {
+    "canonical": "xây dựng đề án mở ngành",
+    "type": "domain_alias",
+    "confidence": 0.9214,
+    "support": 5,
+    "train_support": 4,
+    "val_support": 1
+  },
+  "đủ điều kiện làm kltn": {
+    "canonical": "đủ điều kiện thực hiện kltn",
+    "type": "domain_alias",
+    "confidence": 0.9214,
+    "support": 4,
+    "train_support": 2,
+    "val_support": 2
+  },
+  "xét miễn môn": {
+    "canonical": "xét miễn môn học",
+    "type": "domain_alias",
+    "confidence": 0.9212,
+    "support": 12,
+    "train_support": 12,
+    "val_support": 0
+  },
+  "thông tin thời gian thi": {
+    "canonical": "tin thời gian thi",
+    "type": "domain_alias",
+    "confidence": 0.9211,
+    "support": 6,
+    "train_support": 6,
+    "val_support": 0
+  },
+  "lập số hiệu": {
+    "canonical": "lập số hiệu số",
+    "type": "domain_alias",
+    "confidence": 0.9211,
+    "support": 2,
+    "train_support": 1,
+    "val_support": 1
+  },
+  "thời hạn nhập điểm": {
+    "canonical": "hạn nhập điểm",
+    "type": "domain_alias",
+    "confidence": 0.9207,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0
+  },
+  "đề nghị chỉnh sửa văn bằng chứng chỉ": {
+    "canonical": "đề nghị chỉnh sửa văn bằng chứng chỉ điểm",
+    "type": "domain_alias",
+    "confidence": 0.9203,
+    "support": 23,
+    "train_support": 21,
+    "val_support": 2
+  },
+  "bằng kĩ sư": {
+    "canonical": "bằng kỹ sư",
+    "type": "domain_alias",
+    "confidence": 0.9203,
+    "support": 2,
+    "train_support": 2,
+    "val_support": 0
+  }
+}

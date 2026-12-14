@@ -1,0 +1,16 @@
+{
+  "csv": "C:\\MyD\\University\\Project\\Chatbot_UIT\\data_csv\\test_100_v2.csv",
+  "question_column": "question",
+  "reference_column": "abstractive answer",
+  "reference_context_ids_column": "reference_context_ids",
+  "core_module": "ai_core",
+  "evaluator_model": "qwen3:4b-instruct",
+  "ollama_base_url": "http://localhost:11434/v1",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "embedding_device": "cpu",
+  "limit": 0,
+  "shuffle": false,
+  "seed": 42,
+  "bootstrap_samples": 2000,
+  "ragas_version": "0.4.3"
+}

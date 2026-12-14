@@ -1,0 +1,551 @@
+{
+  "a": {
+    "canonical": "các môn học thuộc khối kiến thức cơ bản, cơ sở hoặc chuyên ngành được giảng dạy chủ yếu bằng tiếng Anh/tiếng Nhật",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 40,
+    "train_support": 34,
+    "val_support": 6,
+    "source_types": "explicit_is"
+  },
+  "BL": {
+    "canonical": "đã học. Nếu được chấp thuận thì học phần đó được cho điểm mà sinh viên đã đạt và kèm theo chữ bảo lưu",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 24,
+    "train_support": 21,
+    "val_support": 3,
+    "source_types": "canonical_parentheses"
+  },
+  "CBGD": {
+    "canonical": "b. Cán bộ giảng dạy",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 40,
+    "train_support": 34,
+    "val_support": 6,
+    "source_types": "canonical_parentheses"
+  },
+  "CBHD": {
+    "canonical": "Cán bộ hướng dẫn",
+    "type": "acronym",
+    "confidence": 0.9992,
+    "support": 25,
+    "train_support": 22,
+    "val_support": 3,
+    "source_types": "explicit_colon|qa_meaning"
+  },
+  "CBPB": {
+    "canonical": "Cán bộ phản biện",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 24,
+    "train_support": 21,
+    "val_support": 3,
+    "source_types": "explicit_colon"
+  },
+  "CE": {
+    "canonical": "Kỹ thuật máy tính",
+    "type": "acronym",
+    "confidence": 0.9675,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "CEFR": {
+    "canonical": "Có trình độ tiếng Anh/tiếng Nhật tối thiểu tương đương cấp độ C1 tham chiếu theo khung Châu Âu",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 33,
+    "train_support": 31,
+    "val_support": 2,
+    "source_types": "canonical_parentheses"
+  },
+  "CLC": {
+    "canonical": "chương trình chất lượng cao",
+    "type": "acronym",
+    "confidence": 0.9805,
+    "support": 21,
+    "train_support": 18,
+    "val_support": 3,
+    "source_types": "canonical_parentheses|qa_definition"
+  },
+  "CTC": {
+    "canonical": "y định này áp dụng với sinh viên các loại chương trình đại học chính quy, bao gồm: chương trình chuẩn",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 18,
+    "train_support": 16,
+    "val_support": 2,
+    "source_types": "canonical_parentheses"
+  },
+  "CV": {
+    "canonical": "Viên chức/người lao động là chuyên viên của Trường",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon"
+  },
+  "danh": {
+    "canonical": "giáo sư, phó giáo sư",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 35,
+    "train_support": 31,
+    "val_support": 4,
+    "source_types": "explicit_is"
+  },
+  "GT": {
+    "canonical": "Sách giáo trình",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 38,
+    "train_support": 35,
+    "val_support": 3,
+    "source_types": "canonical_parentheses"
+  },
+  "GVMH": {
+    "canonical": "Điều 3. Tiêu chuẩn và trách nhiệm của giảng viên giảng dạy môn học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 76,
+    "train_support": 68,
+    "val_support": 8,
+    "source_types": "canonical_parentheses"
+  },
+  "HPHK": {
+    "canonical": "học phí học kỳ, là khoản tiền sinh viên phải đóng khi có đăng ký học phần mới trong học kỳ chính",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 59,
+    "train_support": 54,
+    "val_support": 5,
+    "source_types": "explicit_colon"
+  },
+  "HPHKC": {
+    "canonical": "học phí học kỳ cuối cùng theo thiết kế chương trình đào tạo. (Ví dụ : nếu CTĐT có thời gian thiết kế là 4 năm thì học kỳ",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 59,
+    "train_support": 54,
+    "val_support": 5,
+    "source_types": "explicit_colon"
+  },
+  "IT": {
+    "canonical": "Nhóm ngành CNTT",
+    "type": "acronym",
+    "confidence": 0.97,
+    "support": 1,
+    "train_support": 0,
+    "val_support": 1,
+    "source_types": "qa_code_to_entity"
+  },
+  "Khoa": {
+    "canonical": "đơn vị thực hiện, không có đơn vị hỗ trợ",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 150,
+    "train_support": 134,
+    "val_support": 16,
+    "source_types": "explicit_is"
+  },
+  "KHĐT": {
+    "canonical": "Bước 4: Hội đồng Khoa học-Đào tạo",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 53,
+    "train_support": 45,
+    "val_support": 8,
+    "source_types": "canonical_parentheses"
+  },
+  "LT": {
+    "canonical": "chương trình liên thông từ cao đẳng lên đại học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 20,
+    "train_support": 17,
+    "val_support": 3,
+    "source_types": "canonical_parentheses"
+  },
+  "MOU": {
+    "canonical": "là đơn vị có ký kết hợp tác",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 45,
+    "train_support": 39,
+    "val_support": 6,
+    "source_types": "canonical_parentheses"
+  },
+  "NCKH": {
+    "canonical": "của CT CLC phải có tối thiểu 01 công trình nghiên cứu khoa học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 21,
+    "train_support": 15,
+    "val_support": 6,
+    "source_types": "canonical_parentheses"
+  },
+  "NCV": {
+    "canonical": "Viên chức/người lao động là nghiên cứu viên của Trường",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon"
+  },
+  "NT": {
+    "canonical": "Mạng máy tính & truyền thông",
+    "type": "acronym",
+    "confidence": 0.9675,
+    "support": 4,
+    "train_support": 4,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_entity|qa_code_to_faculty"
+  },
+  "P.KHTC": {
+    "canonical": "Phòng Kế hoạch Tài chính",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon"
+  },
+  "PE": {
+    "canonical": "Giáo dục thể chất",
+    "type": "acronym",
+    "confidence": 0.97,
+    "support": 1,
+    "train_support": 1,
+    "val_support": 0,
+    "source_types": "qa_code_to_entity"
+  },
+  "PROGRAM": {
+    "canonical": "Cử nhân/Kỹ sư Tài năng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 1,
+    "train_support": 1,
+    "val_support": 0,
+    "source_types": "qa_meaning"
+  },
+  "PTCHC": {
+    "canonical": "Phòng Tổ chức Hành chính",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 151,
+    "train_support": 138,
+    "val_support": 13,
+    "source_types": "canonical_parentheses"
+  },
+  "PTTPC-ĐBCL": {
+    "canonical": "Phòng Thanh tra - Pháp chế - Đảm bảo Chất lượng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 151,
+    "train_support": 137,
+    "val_support": 14,
+    "source_types": "canonical_parentheses"
+  },
+  "PĐTSĐH-KHCN": {
+    "canonical": "Phòng Đào tạo Sau đại học & Khoa học Công nghệ",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 150,
+    "train_support": 137,
+    "val_support": 13,
+    "source_types": "canonical_parentheses"
+  },
+  "PĐTĐH": {
+    "canonical": "Phòng Đào tạo Đại học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 152,
+    "train_support": 137,
+    "val_support": 15,
+    "source_types": "canonical_parentheses"
+  },
+  "QLĐT": {
+    "canonical": "Hệ thống phần mềm quản lý đào tạo của Trường (https://daa.uit.edu.vn)",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 21,
+    "train_support": 19,
+    "val_support": 2,
+    "source_types": "explicit_colon"
+  },
+  "quy": {
+    "canonical": "thí sinh trúng tuyển vào hệ chính quy và đã hoàn tất các thủ tục nhập học theo quy định của Trường",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 50,
+    "train_support": 43,
+    "val_support": 7,
+    "source_types": "explicit_is"
+  },
+  "SE": {
+    "canonical": "Công nghệ phần mềm",
+    "type": "acronym",
+    "confidence": 0.9633,
+    "support": 3,
+    "train_support": 3,
+    "val_support": 0,
+    "source_types": "qa_entity_to_code|qa_code_to_faculty_reverse"
+  },
+  "SHD": {
+    "canonical": "Sách hướng dẫn",
+    "type": "acronym",
+    "confidence": 0.9802,
+    "support": 40,
+    "train_support": 37,
+    "val_support": 3,
+    "source_types": "canonical_parentheses|qa_definition"
+  },
+  "STCTL": {
+    "canonical": "Số tín chỉ tích lũy",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 69,
+    "train_support": 58,
+    "val_support": 11,
+    "source_types": "canonical_parentheses"
+  },
+  "sung": {
+    "canonical": "sinh viên dự bị của lớp tài năng sao cho số lượng sinh viên dự bị không quá 20% tổng số lượng sinh viên của lớp tài năng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 66,
+    "train_support": 57,
+    "val_support": 9,
+    "source_types": "explicit_is"
+  },
+  "SV": {
+    "canonical": "Sinh viên",
+    "type": "acronym",
+    "confidence": 0.9948,
+    "support": 61,
+    "train_support": 54,
+    "val_support": 7,
+    "source_types": "explicit_colon|canonical_parentheses"
+  },
+  "TGTH": {
+    "canonical": "và trợ giảng thực hành",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 50,
+    "train_support": 44,
+    "val_support": 6,
+    "source_types": "canonical_parentheses"
+  },
+  "THI-M01": {
+    "canonical": "hòng Đào tạo Đại học/ Văn phòng Đặc biệt. Đơn vị phối hợp gồm Khoa. Biểu mẫu ở bước này gồm: lịch thi",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 150,
+    "train_support": 134,
+    "val_support": 16,
+    "source_types": "canonical_parentheses"
+  },
+  "THI-M02": {
+    "canonical": "và lịch coi thi",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 151,
+    "train_support": 135,
+    "val_support": 16,
+    "source_types": "canonical_parentheses"
+  },
+  "THI-M05": {
+    "canonical": "Phòng Đào tạo Đại học/ Văn phòng Đặc biệt. Đơn vị phối hợp là Thư viện. Biểu mẫu gồm: mẫu nhãn túi đề",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 149,
+    "train_support": 133,
+    "val_support": 16,
+    "source_types": "canonical_parentheses"
+  },
+  "THI-M10": {
+    "canonical": "Đơn vị thực hiện là Khoa, không có đơn bị phối hợp. Biểu mẫu đi kèm gồm bảng phân công chấm thi",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 58,
+    "train_support": 51,
+    "val_support": 7,
+    "source_types": "canonical_parentheses"
+  },
+  "THI-M11": {
+    "canonical": "Khoa là đơn vị thực hiện, không có đơn vị hỗ trợ. Biểu mẫu gồm: mẫu đề thi",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 150,
+    "train_support": 134,
+    "val_support": 16,
+    "source_types": "canonical_parentheses"
+  },
+  "THS": {
+    "canonical": "Ngành của chương trình ĐH-ThS",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 1,
+    "train_support": 1,
+    "val_support": 0,
+    "source_types": "qa_meaning"
+  },
+  "TLTK": {
+    "canonical": "Tài liệu tham khảo",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 41,
+    "train_support": 38,
+    "val_support": 3,
+    "source_types": "canonical_parentheses|qa_meaning"
+  },
+  "TLTN": {
+    "canonical": "Nhận phiếu trả lời trắc nghiệm",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 176,
+    "train_support": 160,
+    "val_support": 16,
+    "source_types": "canonical_parentheses"
+  },
+  "TTPC-ĐBCL": {
+    "canonical": "Bước 1: Phối hợp với phòng Thanh tra - Pháp chế - Đảm bảo chất lượng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 63,
+    "train_support": 54,
+    "val_support": 9,
+    "source_types": "canonical_parentheses"
+  },
+  "TV": {
+    "canonical": "Thành viên Hội đồng",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 24,
+    "train_support": 21,
+    "val_support": 3,
+    "source_types": "explicit_colon"
+  },
+  "VB2": {
+    "canonical": "chương trình văn bằng hai",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 20,
+    "train_support": 17,
+    "val_support": 3,
+    "source_types": "canonical_parentheses"
+  },
+  "VPĐB": {
+    "canonical": "P.ĐTĐH, Văn phòng các Chương trình đặc biệt",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 12,
+    "train_support": 8,
+    "val_support": 4,
+    "source_types": "canonical_parentheses"
+  },
+  "ĐBCL": {
+    "canonical": "Phòng Thanh tra pháp chế và Đảm bảo chất lượng",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 1,
+    "train_support": 1,
+    "val_support": 0,
+    "source_types": "qa_meaning"
+  },
+  "ĐH-ThS": {
+    "canonical": "thời gian thiết kế chương trình ĐH-ThS theo Khoản 1, Điều 5 cộng thêm 36 tháng (bao gồm thời gian bảo lưu)",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 13,
+    "train_support": 10,
+    "val_support": 3,
+    "source_types": "explicit_is"
+  },
+  "ĐHNN": {
+    "canonical": "Đại học đối tác nước ngoài",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 45,
+    "train_support": 39,
+    "val_support": 6,
+    "source_types": "canonical_parentheses|qa_meaning"
+  },
+  "ĐKHP": {
+    "canonical": "của Trường, ghi chú rõ phương thức dạy và học trong thời khóa biểu để SV nắm rõ khi đăng ký học phần",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 59,
+    "train_support": 52,
+    "val_support": 7,
+    "source_types": "canonical_parentheses"
+  },
+  "ĐMCT": {
+    "canonical": "Định mức coi thi của GV",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 44,
+    "train_support": 39,
+    "val_support": 5,
+    "source_types": "canonical_parentheses"
+  },
+  "ĐTBC": {
+    "canonical": "Điểm trung bình chung",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 54,
+    "train_support": 47,
+    "val_support": 7,
+    "source_types": "canonical_parentheses"
+  },
+  "ĐTBCTL": {
+    "canonical": "Điểm trung bình chung tích lũy",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 54,
+    "train_support": 47,
+    "val_support": 7,
+    "source_types": "canonical_parentheses"
+  },
+  "ĐTSĐH": {
+    "canonical": "Phòng Đào tạo Sau đại học và Khoa học Công nghệ, Trường Đại học Công nghệ Thông tin",
+    "type": "acronym",
+    "confidence": 1.0,
+    "support": 33,
+    "train_support": 29,
+    "val_support": 4,
+    "source_types": "explicit_colon"
+  },
+  "ĐVCM": {
+    "canonical": "Đơn vị chuyên môn phụ trách đào tạo trình độ Đại học/Sau đại học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 41,
+    "train_support": 34,
+    "val_support": 7,
+    "source_types": "canonical_parentheses"
+  },
+  "ĐVQL": {
+    "canonical": "Đơn vị quản lý đào tạo",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 40,
+    "train_support": 33,
+    "val_support": 7,
+    "source_types": "canonical_parentheses"
+  },
+  "ĐVQLMH": {
+    "canonical": "Đơn vị quản lý môn học",
+    "type": "acronym",
+    "confidence": 0.98,
+    "support": 81,
+    "train_support": 75,
+    "val_support": 6,
+    "source_types": "canonical_parentheses"
+  }
+}
